@@ -6,7 +6,7 @@
   <link href="https://blog.cf1423.top/atom.xml" rel="self"/>
   
   <link href="https://blog.cf1423.top/"/>
-  <updated>2026-11-21T04:02:19.293Z</updated>
+  <updated>2026-11-28T02:32:37.097Z</updated>
   <id>https://blog.cf1423.top/</id>
   
   <author>
@@ -15,6 +15,27 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>杂事多</title>
+    <link href="https://blog.cf1423.top/posts/90c95a37.html"/>
+    <id>https://blog.cf1423.top/posts/90c95a37.html</id>
+    <published>2026-11-28T02:04:51.000Z</published>
+    <updated>2026-11-28T02:32:37.097Z</updated>
+    
+    <content type="html"><![CDATA[<html><head></head><body><p>杂事太多</p><span id="more"></span><h3 id="繁琐"><a href="#繁琐" class="headerlink" title="繁琐"></a>繁琐</h3><p>这周本来想着去客户现场帮着把无线网络接入改为有线接入，拿着网线到了之后，发现离得较远。跟客户协调一个桌子，打算移机到路由器附近，配置上固定IP。关机很顺利，好死不死，开机没反应，确切的说，开机没有画面。找同事来看了，确定机器是上电的。挨个检查完主板电池，内存以及更换屏幕之后，都没有动静，依旧黑屏。没办法，联系公司那边，帮忙找靠谱的维修人员。然后打车去维修，路上睡了一会儿。到了之后，一上电，结果好了。反复开关机都是好的，整得我一个大无语。</p><p>匆匆忙吃过饭，打车回来，结果上电又不行了。客户联系到一开始装机的人，判断可能是VGA输出接口损坏。找了一下服务器BMC的密码，登进去之后，发现系统确实已经启动到登录画面了。于是，放弃VGA，在AI的指导下，改走独立显卡。经过一番折腾，结合AI给出的建议，做了跳线之后，客户的机器终于有画面了。本来以为是简单的一件事情，结果折腾到晚上。看来还那句话，没问题，就不要乱动。毕竟，经过一些时间之后，电子元器件会慢慢老化，特别是断电，再上电冷启动，会出现很多问题。其实是不是说，现在达到了一种诡异的平衡，结果断电后，乱了。</p></body></html>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;杂事太多&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/%E6%80%BB%E7%BB%93/"/>
+    
+  </entry>
   
   <entry>
     <title>PPT告一段落</title>
@@ -405,27 +426,6 @@
     
     
     <summary type="html">&lt;p&gt;不折腾了&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
-    
-    
-    <category term="总结" scheme="https://blog.cf1423.top/tags/%E6%80%BB%E7%BB%93/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>暑期</title>
-    <link href="https://blog.cf1423.top/posts/a130de0b.html"/>
-    <id>https://blog.cf1423.top/posts/a130de0b.html</id>
-    <published>2026-07-15T03:40:27.000Z</published>
-    <updated>2026-07-15T07:26:44.154Z</updated>
-    
-    <content type="html"><![CDATA[<html><head></head><body><p>小学毕业🎓</p><span id="more"></span><h3 id="毕业了"><a href="#毕业了" class="headerlink" title="毕业了"></a>毕业了</h3><p>这周一小阳总正式放假，上午开完家长会，老师说完事情，就OK了。感觉家长会略微潦草了，主要是家长课程什么的，再就是防溺水。当然暑假作业是要做做的，上面有些跟初中相关的题目。这一周也没打算安排什么任务，主要是看看课本，熟悉熟悉初中的节奏。多次家长会听老师描述完，感觉跟小学很不一样的。初中老师目前给人的印象不同于小学老师，只要不惹事，出去放羊都不管。</p><p>这周脚前掌依旧很痛，不跑没事，跑多了，或者连续跑两天的五公里，也受不了。些许无奈，这次受伤的延续性太长，也是没办法了。从上个月末开始加强臀腿的弹力带练习，强化一下臀中肌。下周骑骑车子，带着小阳总去操场跑跑步吧，总得保持一下有氧。</p></body></html>]]></content>
-    
-    
-    <summary type="html">&lt;p&gt;小学毕业🎓&lt;/p&gt;</summary>
     
     
     
