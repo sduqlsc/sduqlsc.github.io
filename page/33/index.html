@@ -16,7 +16,7 @@
 
 <link rel="stylesheet" href="/css/main.css">
 
-<link rel="stylesheet" href="https://fonts.font.im/css2?family=Noto+Serif+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Varela+Round:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=PT+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+<link rel="stylesheet" href="https://fonts.font.im/css2?family=Noto+Serif+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
@@ -1631,42 +1631,81 @@ if(canvas.getContext){
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
 
+<script>
+(function () {
+  window.__cfzzIdle = function (fn, timeout) {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(fn, { timeout: timeout || 2500 });
+    } else {
+      setTimeout(fn, 1);
+    }
+  };
+  window.__cfzzLoadScript = function (src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('load fail: ' + src)); };
+      document.body.appendChild(s);
+    });
+  };
+})();
+</script>
 
-  <script defer src="/js/cursor/text.js"></script>
+
+
+<script>
+__cfzzIdle(function () { __cfzzLoadScript('/js/cursor/text.js'); });
+</script>
 
 
 
 
-  <script src="/js/cursor/activate-power-mode.min.js"></script>
-  <script>
+<script>
+__cfzzIdle(function () {
+  __cfzzLoadScript('/js/cursor/activate-power-mode.min.js').then(function () {
+    if (!window.POWERMODE) return;
     POWERMODE.colorful = true;
     POWERMODE.shake = false;
     document.body.addEventListener('input', POWERMODE);
-  </script>
+  }).catch(function () {});
+});
+</script>
 
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/moment-precise-range-plugin@1.3.0/moment-precise-range.min.js"></script>
-  <script>
+<script>
+__cfzzIdle(function () {
+  var since = 20200326;
+  var color = "#1890ff";
+  Promise.all([
+    __cfzzLoadScript('https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js'),
+    __cfzzLoadScript('https://cdn.jsdelivr.net/npm/moment-precise-range-plugin@1.3.0/moment-precise-range.min.js')
+  ]).then(function () {
+    if (!window.moment || !moment.preciseDiff) return;
     function timer() {
-      var ages = moment.preciseDiff(moment(),moment(20200326,"YYYYMMDD"));
-      ages = ages.replace(/years?/, "年");
-      ages = ages.replace(/months?/, "月");
-      ages = ages.replace(/days?/, "天");
-      ages = ages.replace(/hours?/, "小时");
-      ages = ages.replace(/minutes?/, "分");
-      ages = ages.replace(/seconds?/, "秒");
-      ages = ages.replace(/\d+/g, '<span style="color:#1890ff">$&</span>');
-      div.innerHTML = `footer.site_runtime ${ages}`;
+      var ages = moment.preciseDiff(moment(), moment(since, 'YYYYMMDD'));
+      ages = ages.replace(/years?/, '年');
+      ages = ages.replace(/months?/, '月');
+      ages = ages.replace(/days?/, '天');
+      ages = ages.replace(/hours?/, '小时');
+      ages = ages.replace(/minutes?/, '分');
+      ages = ages.replace(/seconds?/, '秒');
+      ages = ages.replace(/\d+/g, '<span style="color:' + color + '">$&</span>');
+      div.innerHTML = 'footer.site_runtime ' + ages;
     }
-    var div = document.createElement("div");
-    var copyright = document.querySelector(".copyright");
-    document.querySelector(".footer-inner").insertBefore(div, copyright.nextSibling);
+    var div = document.createElement('div');
+    var copyright = document.querySelector('.copyright');
+    var footerInner = document.querySelector('.footer-inner');
+    if (!footerInner) return;
+    footerInner.insertBefore(div, copyright ? copyright.nextSibling : null);
     timer();
     setInterval(timer, 1000);
-  </script>
+  }).catch(function () {});
+}, 4000);
+</script>
 
 
 
@@ -1674,36 +1713,64 @@ if(canvas.getContext){
 var OriginTitle = document.title;
 var titleTime;
 document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-        document.title = ' o(*≧▽≦)ツ LXF 😘~';
-        clearTimeout(titleTime);
-    }
-    else {
-        document.title = '(ฅ>ω<*ฅ) YXZ 😀~' + OriginTitle;
-        titleTime = setTimeout(function () {
-            document.title = OriginTitle;
-        }, 2000);
-    }
+  if (document.hidden) {
+    document.title = ' o(*≧▽≦)ツ LXF 😘~';
+    clearTimeout(titleTime);
+  } else {
+    document.title = '(ฅ>ω<*ฅ) YXZ 😀~' + OriginTitle;
+    titleTime = setTimeout(function () {
+      document.title = OriginTitle;
+    }, 2000);
+  }
 });
 </script>
 
-<script type="text/javascript" src="/js/figlet.js/lib/figlet.js"></script>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        if (!window.CONFIG || !CONFIG.page || !CONFIG.page.isHome) {
-            return;
-        }
-        if (!window.figlet) return;
-        figlet.defaults({ fontPath: '/js/figlet.js/fonts' });
-        figlet('CFZ', 'Isometric1', function(err, text) {
-            if (err) {
-                console.log('someone is missing you...');
-                return;
-            }
-            console.log(text);
-        });
+__cfzzIdle(function () {
+  if (!window.CONFIG || !CONFIG.page || !CONFIG.page.isHome) return;
+  __cfzzLoadScript('/js/figlet.js/lib/figlet.js').then(function () {
+    if (!window.figlet) return;
+    figlet.defaults({ fontPath: '/js/figlet.js/fonts' });
+    figlet('CFZ', 'Isometric1', function (err, text) {
+      if (err) {
+        console.log('someone is missing you...');
+        return;
+      }
+      console.log(text);
     });
+  }).catch(function () {});
+}, 5000);
 </script>
+
+
+
+<script>
+__cfzzIdle(function () {
+  var conf = {
+    pluginRootPath: "live2dw/",
+    pluginJsPath: "lib/",
+    pluginModelPath: "assets/",
+    tagMode: true,
+    debug: false,
+    model: {
+      scale: 1,
+      hHeadPos: 0.5,
+      vHeadPos: 0.618,
+      jsonPath: "https://cdn.jsdelivr.net/npm/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"
+    },
+    display: {"position":"right","width":150,"height":300,"superSample":2,"hOffset":-20,"vOffset":20},
+    mobile: {"show":true,"scale":0.5},
+    log: false
+  };
+  __cfzzLoadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.3/lib/L2Dwidget.min.js')
+    .then(function () {
+      if (window.L2Dwidget) L2Dwidget.init(conf);
+    })
+    .catch(function () {});
+}, 3500);
+</script>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -1728,5 +1795,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/live2d-widget@^3.1.3/lib/L2Dwidget.min.js"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"scale":1,"hHeadPos":0.5,"vHeadPos":0.618,"jsonPath":"https://cdn.jsdelivr.net/npm/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":150,"height":300,"superSample":2,"hOffset":-20,"vOffset":20},"mobile":{"show":true,"scale":0.5},"log":false});</script></body>
+</body>
 </html>
