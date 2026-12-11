@@ -30,7 +30,7 @@
 <meta property="og:description" content="拖了很久的博客升级，终于从 Hexo 5 + NexT 7 挪到了 Hexo 8 + NexT 8。链接没炸，主题还在，插件少了一堆。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-10T06:47:00.000Z">
-<meta property="article:modified_time" content="2026-12-11T02:55:46.844Z">
+<meta property="article:modified_time" content="2026-12-11T02:58:45.426Z">
 <meta property="article:author" content="木禾草">
 <meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="NexT">
@@ -521,7 +521,7 @@ if(canvas.getContext){
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-11 10:55:46" itemprop="dateModified" datetime="2026-12-11T10:55:46+08:00">2026-12-11</time>
+      <time title="修改时间：2026-12-11 10:58:45" itemprop="dateModified" datetime="2026-12-11T10:58:45+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -628,7 +628,7 @@ if(canvas.getContext){
 <p>还没啃完的：Live2D 和整包 FA 仍是债；线上最好再跑一遍 Lighthouse，用数字确认这一刀值不值。粗体标题现在会走浏览器合成字重，观感若不对再加回 700。</p>
 <h3 id="2026-12-11-补记：背景改-WebP"><a href="#2026-12-11-补记：背景改-WebP" class="headerlink" title="2026-12-11 补记：背景改 WebP"></a>2026-12-11 补记：背景改 WebP</h3><p><code>source/images/bg.jpg</code>（约 454 KiB）用 sharp 压成 <code>bg.webp</code>（约 262 KiB，q&#x3D;60）。<code>styles.styl</code> 里 body 背景改成 <code>image-set</code>：优先 WebP，旧浏览器回退 JPG。原 JPG 先留着当回退，观感没问题后再删也行。</p>
 <h3 id="2026-12-11-补记：修复-image-set-无效"><a href="#2026-12-11-补记：修复-image-set-无效" class="headerlink" title="2026-12-11 补记：修复 image-set 无效"></a>2026-12-11 补记：修复 image-set 无效</h3><p>Stylus 会把 CSS 的 <code>type(&quot;image/webp&quot;)</code> 当成内置 <code>type()</code> 求值，编成 <code>&#39;string&#39;</code>，整条 <code>background-image</code> 被浏览器判 invalid。已改为 <code>unquote(&#39;image-set(...)&#39;)</code> 原样输出。</p>
-<h3 id="2026-12-11-补记：背景改走-CDN（修-CONNECTION-RESET）"><a href="#2026-12-11-补记：背景改走-CDN（修-CONNECTION-RESET）" class="headerlink" title="2026-12-11 补记：背景改走 CDN（修 CONNECTION_RESET）"></a>2026-12-11 补记：背景改走 CDN（修 CONNECTION_RESET）</h3><p>同源 <code>/images/bg.webp</code> 经 Netlify Edge 在国内极慢，常出现 <code>net::ERR_CONNECTION_RESET</code>（已 200 却传一半断掉）。<code>image-set</code> 一旦选中 WebP 就不会回退 JPG，背景直接挂。处理：背景压到约 1280 宽（webp ~90KB &#x2F; jpg ~167KB），CSS 改为 <code>testingcf.jsdelivr.net</code> 拉取 GitHub 上的同文件。</p>
+<h3 id="2026-12-11-补记：背景改走-CDN（修-CONNECTION-RESET）"><a href="#2026-12-11-补记：背景改走-CDN（修-CONNECTION-RESET）" class="headerlink" title="2026-12-11 补记：背景改走 CDN（修 CONNECTION_RESET）"></a>2026-12-11 补记：背景改走 CDN（修 CONNECTION_RESET）</h3><p>同源 <code>/images/bg.webp</code> 经 Netlify Edge 在国内极慢，常出现 <code>net::ERR_CONNECTION_RESET</code>（已 200 却传一半断掉）。<code>image-set</code> 一旦选中 WebP 就不会回退 JPG，背景直接挂。处理：背景压到约 1280 宽（webp ~90KB &#x2F; jpg ~167KB），CSS 改走 <code>testingcf.jsdelivr.net</code>，并钉死 Git 提交 <code>c36563a</code>（<code>@master</code> 缓存会长时间吐旧文件）。</p>
 <p>（本系列后续改动继续记在这篇下面，不再另开升级日志。）</p>
 <p>总的来说：壳换新了，链接还在，首屏也轻了一点。剩下的边角，慢慢补。</p>
 
