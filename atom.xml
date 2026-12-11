@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>CFZZ BLOG</title>
+  
+  <subtitle>阳之臻泽，芳而翔之</subtitle>
+  <link href="https://blog.cf1423.top/atom.xml" rel="self"/>
+  
+  <link href="https://blog.cf1423.top/"/>
+  <updated>2026-12-10T06:47:55.392Z</updated>
+  <id>https://blog.cf1423.top/</id>
+  
+  <author>
+    <name>木禾草</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Hexo 博客升级到 NexT 8</title>
+    <link href="https://blog.cf1423.top/posts/85b0896.html"/>
+    <id>https://blog.cf1423.top/posts/85b0896.html</id>
+    <published>2026-12-10T06:47:00.000Z</published>
+    <updated>2026-12-10T06:47:55.392Z</updated>
+    
+    <content type="html"><![CDATA[<p>拖了很久的博客升级，终于从 Hexo 5 + NexT 7 挪到了 Hexo 8 + NexT 8。链接没炸，主题还在，插件少了一堆。</p><span id="more"></span><h3 id="为啥升"><a href="#为啥升" class="headerlink" title="为啥升"></a>为啥升</h3><p>旧栈是 <strong>Hexo 5.4.2 + NexT 7.7.2</strong>，主题直接塞在仓库里，插件七七八八：后台、番剧、加密、搜索、neat、lazyload、月亮菜单……有的早不维护，有的一构建就把 HTML 掏空。日常还能看，真要动配置就心慌。</p><p>也犹豫过要不要换 <strong>Hugo</strong>。想了想：四百多篇都挂着 <code>abbrlink</code>，自定义大半在 <code>source/_data</code>，换栈等于重写一遍皮。对这种以周总结为主的站，边际收益不高，所以继续 Hexo。</p><h3 id="升到哪"><a href="#升到哪" class="headerlink" title="升到哪"></a>升到哪</h3><p>最终落地：</p><ul><li>Hexo <strong>8.1.2</strong></li><li>NexT <strong>8.29.1</strong>（Pisces）</li><li>主题走 npm 包，不再 vendored 一整棵树</li></ul><p>原计划只到 Hexo 7，结果 NexT 8.29 要求 Hexo ≥ 8，只好跟着抬一档。permalink 仍是 <code>posts/:abbrlink.html</code>，对照下来 <strong>416 &#x2F; 416</strong> 都对得上，这点最省心。</p><h3 id="扔了啥、留了啥"><a href="#扔了啥、留了啥" class="headerlink" title="扔了啥、留了啥"></a>扔了啥、留了啥</h3><p>清理这一轮比较狠：</p><table><thead><tr><th>动作</th><th>东西</th></tr></thead><tbody><tr><td>卸掉</td><td><code>hexo-admin</code>、jade 渲染、番剧、站内搜索插件、文章加密、neat、lazyload、<code>hexo-cake-moon-menu</code> 等</td></tr><tr><td>菜单</td><td>去掉 <code>/bangumis/</code></td></tr><tr><td>评论</td><td>LeanCloud 过期后，<strong>Valine 一并卸了</strong>，评论区暂时空着，以后另选</td></tr><tr><td>字数</td><td>换成 <code>hexo-word-counter</code>，接上 NexT 的 <code>symbols_count_time</code></td></tr><tr><td>密钥</td><td>百度推送等迁到本地 <code>secrets.local.yml</code>，别再明文躺配置里</td></tr></tbody></table><p>右下角那个带百分比的圆钮，是 NexT 自带的 <code>back2top</code>，不是以前的 <code>moon-menu</code>。旧月亮菜单能回顶也能回底，现在只有回顶；要回底的话，后面用自定义文件补一个更合适，不急着重装那个老插件。</p><h3 id="踩过的坑"><a href="#踩过的坑" class="headerlink" title="踩过的坑"></a>踩过的坑</h3><p>简记几条，免得以后再踩：</p><ol><li><strong>别再单独装 <code>hexo-renderer-nunjucks</code></strong>，跟 Hexo 8 内置抢活，页面直接空。</li><li><strong><code>hexo-neat</code> &#x2F; lazyload</strong> 在新栈上会把内容压没，果断卸。</li><li>静态资源 CDN 从 cdnjs &#x2F; bootcss 收到 <strong>jsDelivr</strong>，字体和图标稳一点。</li><li>详情页若突然「顶格不了」，检查自定义 CSS 里有没有裸写 <code>.post { margin-top: ... }</code>——NexT 8 详情页的 <code>main-inner</code> 自己就带 <code>post</code> class，会误伤整块内容区。</li><li>文章 meta 要一行显示，除了 <code>separated_meta: false</code>，Stylus 里写 <code>flex-wrap: nowrap</code> 可能被主题 mixin 吃掉，得换写法。</li></ol><h3 id="还没做完"><a href="#还没做完" class="headerlink" title="还没做完"></a>还没做完</h3><ul><li>评论系统还没定</li><li>月亮菜单的「回底」没有等价物</li><li>百度 token 建议在控制台轮换一次</li><li>正式 <code>deploy</code> 到 Pages &#x2F; 自定义域，本地预览过，线上要以实际发布为准</li></ul><p>总的来说：壳换新了，链接还在，能写能看。剩下的边角，慢慢补。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;拖了很久的博客升级，终于从 Hexo 5 + NexT 7 挪到了 Hexo 8 + NexT 8。链接没炸，主题还在，插件少了一堆。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="教程" scheme="https://blog.cf1423.top/categories/tutorials/"/>
+    
+    
+    <category term="Hexo" scheme="https://blog.cf1423.top/tags/Hexo/"/>
+    
+    <category term="NexT" scheme="https://blog.cf1423.top/tags/NexT/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>感冒</title>
+    <link href="https://blog.cf1423.top/posts/aa14a61c.html"/>
+    <id>https://blog.cf1423.top/posts/aa14a61c.html</id>
+    <published>2026-12-05T02:56:04.000Z</published>
+    <updated>2026-12-05T04:01:32.814Z</updated>
+    
+    <content type="html"><![CDATA[<p>咳咳咳</p><span id="more"></span><h3 id="感冒了"><a href="#感冒了" class="headerlink" title="感冒了"></a>感冒了</h3><p>这周开始嗓子微微不舒服，不过没太在意。结果就有点厉害了，严重算不上，能上班，能干活，就是精神不足。周四应该是比较厉害的一天，晚上就有点精神不足。可能就是持续的低炎症，慢消耗导致的，睡了一觉还是有点乏，背部有痛感。第二天起来喝了个对乙酰氨基酚，止疼。其他的症状就是鼻子黏膜有点肿，牙肉也有点肿。</p><p>这周跑步和锻炼的计划暂时终止，周五晚上试了一下引体，心率不高，但是感觉砰砰的，所以还是多睡少动。毕竟早上起来，虽然睡了八个小时，但是静息心率比平常高。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;咳咳咳&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>杂事多</title>
+    <link href="https://blog.cf1423.top/posts/90c95a37.html"/>
+    <id>https://blog.cf1423.top/posts/90c95a37.html</id>
+    <published>2026-11-28T02:04:51.000Z</published>
+    <updated>2026-11-28T02:32:37.097Z</updated>
+    
+    <content type="html"><![CDATA[<p>杂事太多</p><span id="more"></span><h3 id="繁琐"><a href="#繁琐" class="headerlink" title="繁琐"></a>繁琐</h3><p>这周本来想着去客户现场帮着把无线网络接入改为有线接入，拿着网线到了之后，发现离得较远。跟客户协调一个桌子，打算移机到路由器附近，配置上固定IP。关机很顺利，好死不死，开机没反应，确切的说，开机没有画面。找同事来看了，确定机器是上电的。挨个检查完主板电池，内存以及更换屏幕之后，都没有动静，依旧黑屏。没办法，联系公司那边，帮忙找靠谱的维修人员。然后打车去维修，路上睡了一会儿。到了之后，一上电，结果好了。反复开关机都是好的，整得我一个大无语。</p><p>匆匆忙吃过饭，打车回来，结果上电又不行了。客户联系到一开始装机的人，判断可能是VGA输出接口损坏。找了一下服务器BMC的密码，登进去之后，发现系统确实已经启动到登录画面了。于是，放弃VGA，在AI的指导下，改走独立显卡。经过一番折腾，结合AI给出的建议，做了跳线之后，客户的机器终于有画面了。本来以为是简单的一件事情，结果折腾到晚上。看来还那句话，没问题，就不要乱动。毕竟，经过一些时间之后，电子元器件会慢慢老化，特别是断电，再上电冷启动，会出现很多问题。其实是不是说，现在达到了一种诡异的平衡，结果断电后，乱了。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;杂事太多&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>PPT告一段落</title>
+    <link href="https://blog.cf1423.top/posts/ec3d19ca.html"/>
+    <id>https://blog.cf1423.top/posts/ec3d19ca.html</id>
+    <published>2026-11-21T01:51:30.000Z</published>
+    <updated>2026-11-21T04:02:19.293Z</updated>
+    
+    <content type="html"><![CDATA[<p>盘点</p><span id="more"></span><h3 id="任务完成"><a href="#任务完成" class="headerlink" title="任务完成"></a>任务完成</h3><p>搞了一周多，终于把PPT做完了，来来去去做了有三版。直到出发前的一刻，领导还提出了修改意见。本来想着前一天晚上交稿之后第二天休息一下的，结果又来活。急匆匆吃完午饭，趁着出发前的空隙，修改完成发给领导过目，然后放到U盘上现场再覆盖。</p><p>本来想着睡个午觉的，来不及了，泡上杯咖啡，编写边喝，预防开车的时候打盹。到了以后，参会，忙里偷闲，背背稿子。然后在讨论会上进行分享。不过，没成想，上台了之后，稿子忘的一干二净，虽然提前准备了一手用手机屏幕打开看着。不过，因为是类似主席台的发言方式，后面有一个大屏。所以，没法一直盯着屏幕看。只能靠现场发挥了，好在没出什么差错。</p><p>会议从下午进行到晚上，事情做完，总算是一块石头落地，上周的麦粒肿也好了。晚饭是去去分公司吃的，速冻的水饺。其实，是隔壁事业部邀请了领导作陪，陪着客户掼蛋。我这边没有参与，想着晚上回去的不早，席间喝了一罐牛磺酸，其他时间看看手机，或者闭目养神，休息一下脑子。晚上九点多才回，到家十点左右。</p><p>因为上午在家多休息了一会儿，所以送完孩子之后，出去跑了两圈。晚上回来把今天的力量训练补上，等弄完，差不多半夜了，缓缓之后，上床休息。</p><h3 id="1111-购物清单"><a href="#1111-购物清单" class="headerlink" title="1111 购物清单"></a>1111 购物清单</h3><table><thead><tr><th>渠道</th><th>名称</th><th>使用对象</th><th>价格</th><th>实付</th><th>是否退货</th></tr></thead><tbody><tr><td>京东</td><td>蒙牛全脂纯牛奶1L*6盒</td><td>男主</td><td>¥34.75</td><td>¥34.75</td><td></td></tr><tr><td>京东</td><td>迪卡侬（DECATHLON）运动保暖紧身裤男篮球跑步健身高弹速干打底裤</td><td>男主</td><td>¥64.77</td><td>¥0.00</td><td>是</td></tr><tr><td>京东</td><td>[天府彩虹] 小柴胡颗粒 10g*20袋&#x2F;包</td><td>家庭</td><td>¥6.00</td><td>¥6.00</td><td></td></tr><tr><td>京东</td><td>博皓（prooral）情侣电动牙刷扫振成人</td><td>男主</td><td>¥75.15</td><td>¥75.15</td><td></td></tr><tr><td>京东</td><td>朴珍高钙烤鲜奶皮118g</td><td>儿童</td><td>¥12.84</td><td>¥12.84</td><td></td></tr><tr><td>京东</td><td>京东京造扫振JZ7Pro电动牙刷</td><td>儿童</td><td>¥101.47</td><td>¥101.47</td><td></td></tr><tr><td>淘宝</td><td>特步两千公里PRO外套2026冬季新品鹅绒拼接防风保暖夹克风衣男</td><td>男主</td><td>¥165.52</td><td>¥0.00</td><td>是</td></tr><tr><td>淘宝</td><td>乔丹半弹长裤2.0压缩裤男生磨毛冬季新款马拉松跑步训练健身紧身</td><td>男主</td><td>¥84.04</td><td>¥0.00</td><td>是</td></tr><tr><td>淘宝</td><td>【棉感兽】必迈新品速干长袖男轻户外徒步运动T恤女跑步圆领上衣</td><td>男主</td><td>¥60.61</td><td>¥57.18</td><td></td></tr><tr><td>淘宝</td><td>P100阳离子花纱抓绒衣男轻量保暖透气吸湿速干半拉链上衣户外通勤</td><td>男主</td><td>¥44.20</td><td>¥0.00</td><td>是</td></tr><tr><td>淘宝</td><td>朴珍内蒙烤鲜奶皮脆片 2罐</td><td>儿童</td><td>¥24.07</td><td>¥24.07</td><td></td></tr><tr><td>淘宝</td><td>特步两千公里FUN｜长袖T恤男女2026年新款速干衣跑步训练运动上衣</td><td>男主</td><td>¥45.39</td><td>¥0.00</td><td>是</td></tr><tr><td>淘宝</td><td>特步薄底香菜2代秋季透气减震慢跑男士运动鞋男款跑步鞋</td><td>儿童</td><td>¥119.45</td><td>¥119.45</td><td></td></tr><tr><td>淘宝</td><td>哑铃螺母杠铃杆专用卡扣</td><td>男主</td><td>¥20.40</td><td>¥20.40</td><td></td></tr><tr><td>淘宝</td><td>鸿星尔克卫衣男款冬季新款男士男生加厚圆领长袖上衣爸爸男装衣服</td><td>儿童</td><td>¥64.32</td><td>¥64.32</td><td></td></tr><tr><td>淘宝</td><td>特步两千公里PRO|压缩裤2026冬季新款专业跑步紧身裤男子运动长裤</td><td>男主</td><td>¥96.02</td><td>¥0.00</td><td>是</td></tr><tr><td>淘宝</td><td>特价哑铃杠铃奥杆卡簧</td><td>男主</td><td>¥7.24</td><td>¥7.24</td><td></td></tr><tr><td>淘宝</td><td>品牌撤柜！荷荷巴油暖肤衣保暖套装</td><td>男主</td><td>¥39.90</td><td>¥39.90</td><td></td></tr><tr><td>淘宝</td><td>撤柜～H家男士舒适纯棉卫衣百搭#3W138</td><td>男主</td><td>¥39.39</td><td>¥39.39</td><td></td></tr><tr><td>淘宝</td><td>安踏马力2代PRO</td><td>男主</td><td>¥231.32</td><td>¥120.00</td><td></td></tr><tr><td>淘宝</td><td>维达棉韧压花抽纸3层M码</td><td>家庭</td><td>¥37.76</td><td>¥28.96</td><td></td></tr><tr><td>淘宝</td><td>谷之爱有机小米米粉婴儿营养小米糊6月+</td><td>儿童</td><td>¥26.05</td><td>¥26.05</td><td></td></tr><tr><td>淘宝</td><td>Fitboy小赛同学益生菌酵母蛋白粉85%蛋白健身乳清增肌运动</td><td>男主</td><td>¥143.96</td><td>¥143.96</td><td></td></tr><tr><td>拼多多</td><td>新款必迈秋季跑步运动轻弹抓绒长裤v2 男女防风保暖</td><td>男主</td><td>¥85.87</td><td>¥0.00</td><td>是</td></tr><tr><td>拼多多</td><td>必迈全天候软壳长裤 秋冬防风保暖透气休闲轻量跑步日常百搭</td><td>男主</td><td>¥92.80</td><td>¥0.00</td><td>是</td></tr><tr><td>拼多多</td><td>NUK牙刷原装婴婴幼儿6个月+宝宝乳牙刷</td><td>儿童</td><td>¥45.00</td><td>¥45.00</td><td></td></tr><tr><td>拼多多</td><td>制者男士抓绒衣 秋冬户外保暖立领卫衣 抗静电远红外摇粒绒套头衫</td><td>男主</td><td>¥45.10</td><td>¥0.00</td><td>是</td></tr><tr><td>拼多多</td><td>朴珍烤鲜奶 内蒙古特产零食高钙奶蛋（烤鲜奶108g*1罐）</td><td>儿童</td><td>¥12.00</td><td>¥12.00</td><td></td></tr><tr><td>拼多多</td><td>李宁骑行保暖围脖套 男款秋冬季户外骑车加绒加厚护颈防风寒围罩围巾</td><td>儿童</td><td>¥16.83</td><td>¥16.83</td><td></td></tr><tr><td>拼多多</td><td>橙义家跑步长袖男女运动抓绒保暖打底上衣 半拉链篮球健身</td><td>男主</td><td>¥60.82</td><td>¥60.82</td><td></td></tr><tr><td>拼多多</td><td>安踏火壳摇粒绒宽松加绒长裤 男秋冬户外运动防风保暖休闲卫裤</td><td>男主</td><td>¥71.34</td><td>¥0.00</td><td>是</td></tr><tr><td>拼多多</td><td>乔丹户外加绒防泼水长裤 男2026冬季新款梭织户外登山裤</td><td>男主</td><td>¥68.74</td><td>¥0.00</td><td>是</td></tr><tr><td>拼多多</td><td>航宇手胶运动吸汗带5条装 柔软减震粘手触感多种颜色可选提升握感（混色,5条装）</td><td>男主</td><td>¥5.85</td><td>¥5.85</td><td></td></tr><tr><td>拼多多</td><td>儿童保温杯盖</td><td>儿童</td><td>¥12.00</td><td>¥12.00</td><td></td></tr><tr><td>拼多多</td><td>世帅加长汽车门防撞条 门把手防刮蹭保险杠后视镜防碰撞（亮黑高弹款,加长40cm）</td><td>家庭</td><td>¥19.00</td><td>¥19.00</td><td></td></tr><tr><td>拼多多</td><td>【乌木玫瑰香】智能马桶泡沫液 清新隔臭防溅水泡沫盾防挂壁光亮剂</td><td>家庭</td><td>¥8.82</td><td>¥8.82</td><td></td></tr><tr><td>拼多多</td><td>哑铃收纳箱</td><td>男主</td><td>¥20.00</td><td>¥20.00</td><td></td></tr><tr><td>拼多多</td><td>【工厂直发】纯钢哑铃 男女健身商用家用可调节重量15-30公斤礼盒（实心钢20公斤套组）</td><td>男主</td><td>¥143.00</td><td>¥143.00</td><td></td></tr><tr><td>拼多多</td><td>舒适水次元5手动剃须刀 男生刮胡刀男士节日礼盒（5层刀片 长效保湿）</td><td>男主</td><td>¥104.00</td><td>¥104.00</td><td></td></tr><tr><td>拼多多</td><td>百草味板栗仁40g×10袋坚果零食 即食油栗仁甜毛栗子（燕山山脉板栗仁400g）</td><td>儿童</td><td>¥10.89</td><td>¥10.89</td><td></td></tr><tr><td>拼多多</td><td>优卓双氧水350ml角膜OK镜中和片护理液 角膜塑形眼镜原装（760ml）</td><td>儿童</td><td>¥153.19</td><td>¥153.19</td><td></td></tr><tr><td>拼多多</td><td>《海伯利安四部曲》套装典藏版 [美]丹·西蒙斯著</td><td>儿童</td><td>¥98.18</td><td>¥98.18</td><td></td></tr><tr><td>拼多多</td><td>手机壳</td><td>男主</td><td>¥5.52</td><td>¥5.52</td><td></td></tr><tr><td>拼多多</td><td>朴珍牛奶片 高蛋白无蔗糖奶贝 添加DHA儿童零食（228g*3袋）</td><td>儿童</td><td>¥44.55</td><td>¥44.55</td><td></td></tr></tbody></table><p><em>本次覆盖日期 10.12-11.11</em></p><table><thead><tr><th>渠道</th><th align="right">条目数</th><th align="right">价格合计</th><th align="right">实付合计</th><th align="right">退货条目数</th></tr></thead><tbody><tr><td>京东</td><td align="right">6</td><td align="right">¥294.98</td><td align="right">¥230.21</td><td align="right">1</td></tr><tr><td>淘宝</td><td align="right">17</td><td align="right">¥1,249.64</td><td align="right">¥690.92</td><td align="right">5</td></tr><tr><td>拼多多</td><td align="right">21</td><td align="right">¥1,123.50</td><td align="right">¥759.65</td><td align="right">5</td></tr><tr><td>合计</td><td align="right">44</td><td align="right">¥2,668.12</td><td align="right">¥1,680.78</td><td align="right">11</td></tr></tbody></table><p>结论1：</p><blockquote><p>按「使用对象」列统计，男主实付 ¥877.16（52.2%）。儿童实付为 ¥740.84（44.1%）。家庭实付 ¥62.78（3.7%）</p></blockquote><p>结论2：</p><blockquote><p>运动服饰 19 条，实付仅 ¥517.89（30.8%），支付率 34.6%，为全表最低。健身器材 6 条 ¥340.45、个护健康 6 条 ¥484.81、食品 7 条 ¥165.15，三者支付率均为 100%。把健身器材与运动服饰合并看，运动相关支出实付 ¥858.34，占实付总额 51.1%，仍是第一大项。但其中六成是器材与蛋白粉这类一次性的确定性投入，剩下四成才是反复试错的服装。</p></blockquote><p>从支付来看，平常优惠最多的还得是多多，叠个券，刷个优惠，价格基本上一步到位，不需要考虑态度。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;盘点&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>1111结束，又上火了</title>
+    <link href="https://blog.cf1423.top/posts/1fdf2e1a.html"/>
+    <id>https://blog.cf1423.top/posts/1fdf2e1a.html</id>
+    <published>2026-11-14T03:31:43.000Z</published>
+    <updated>2026-11-14T04:08:32.879Z</updated>
+    
+    <content type="html"><![CDATA[<p>逃不掉的麦粒肿</p><span id="more"></span><h3 id="购物结束"><a href="#购物结束" class="headerlink" title="购物结束"></a>购物结束</h3><p>双11结束了，挺无感的，优惠的东西少了很多，当然经济不行，购买欲再多也没有用。添置了一个跑步的棉服和半拉袖长袖以及跑步的长袖，其他好像没买啥，严格来说，买了抓绒上衣，以及好几个裤子，压缩裤，但是看着不合适都退了。对了，入了一双鞋子，<code>马力2 Pro</code>，基于价格以及现有鞋子的里程。再就是买了一套可调节的哑铃，目前已经在用了。感觉需要挺多的，但是看看现有的跑步的装备，似乎又不需要。</p><p>最近忙着接待和做PPT，真是费了老劲了，做完一个又来一个。大概是我水平还不够，和workbuddy共创新的问题不大，但是在已有的PPT上修改，风格统一上确实有点困难。当然，最后的办法是生图，workbuddy带的模型还是不行，用GPT生了图，真是契合。拿生成的图，让workbuddy参考，再统一风格，比较可行。然后某天中午睡觉的时候，眼角有点疼，下午开始持续疼，心想坏了，又要麦粒肿。果不其然，赶紧用药，周五开始眼睛就不舒服了。晚上看了一篇文章，说是蠕形螨，想着做个检查，最近实在是太频繁了。难道抵抗力变差了？</p><p>另外就是发现右小腿某天用肘部揉了一下，巨痛，平常走路没觉出来，但是用力揉之后，痛感明显，不过倒是上班腘绳肌不适感减少了很多。咨询了下豆包，大概就是肌肉紧张，导致筋膜牵拉，会刺激或者加重腘绳肌的不适感。揉了小腿内侧的肌肉之后，酸痛感增加，但是肌肉度疲劳度降低，所以相对的大腿后面会好很多。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;逃不掉的麦粒肿&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>论如何做好PPT</title>
+    <link href="https://blog.cf1423.top/posts/5f979e9f.html"/>
+    <id>https://blog.cf1423.top/posts/5f979e9f.html</id>
+    <published>2026-11-14T03:31:27.000Z</published>
+    <updated>2026-11-14T09:45:44.174Z</updated>
+    
+    <content type="html"><![CDATA[<p>论如何做好汇报</p><span id="more"></span><h3 id="PPT"><a href="#PPT" class="headerlink" title="PPT"></a>PPT</h3><p>本周继续完善工作上的PPT，虽然说有了AI，但是如何生成排版，以及聚拢资料，还得是靠人的经验以及手感。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;论如何做好汇报&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>买鞋</title>
+    <link href="https://blog.cf1423.top/posts/d864bb3c.html"/>
+    <id>https://blog.cf1423.top/posts/d864bb3c.html</id>
+    <published>2026-10-31T00:10:52.000Z</published>
+    <updated>2026-11-03T09:33:58.647Z</updated>
+    
+    <content type="html"><![CDATA[<p>给小阳总买鞋子</p><span id="more"></span><h3 id="乱花"><a href="#乱花" class="headerlink" title="乱花"></a>乱花</h3><p>作为跑了几年步的人，没想到在秋冬季如何为小阳总挑选合适的鞋子上没了主见。一开始本着跑鞋去的，结果阳夫人说鞋面太透，于是退退退，还有就是原来39码的，有点压脚面了。然后又开始选，这次从老爹鞋、板鞋、防泼水的里面选了几双，结果也是要么颜色看不中，要么鞋带太短。okk，只能妥协，从防泼水以及厚实点的鞋面里选选看了。下周到货，看看效果。</p><p>这周买的蛋白粉到了，兑了点牛奶一起喝，绿豆味的，尝了一下味道还可以，有飞粉的样子，但是可以接受。新买的哑铃也到货了，试了试，用自带螺母有些不方便，而且做哑铃蹲类的动作的时候，因为电镀表面，还有点滑。另外杆的长度还是有点长了，些许不方便，不过还能克服。卡簧试了一下，比较难捏动，所以买了两个卡扣，上片和下片方便多了。先从5KG开始，后续慢慢加。</p><p>周六跑完十公里，这个月的跑了总算和上个月一样，200公里，下个月也争取这个数目吧。1111买了一双 <code>安踏马力2 Pro</code>，基于价格，确实便宜的可以。另外就是脚上这双 <code>二区90</code>到年底差不多就退役了，还有一双 <code>冠军4P</code>，不怎么喜欢，准备挂咸鱼出掉。这个月腘绳肌不太舒服，跑量继续维持，重点还是在力量训练上，循序渐进吧。这周练了一次俯身的动作，腰酸的很，到现在还没缓过来。</p><p>周末半夜二宝突然发烧了，白天阳夫人领着小阳总去看了一下，拍片验血确定是气管炎，现在雾化治疗。现在又来一个，远虑近忧一个个攻克吧。商量了一下，下周小阳总利用大课间时间出来做雾化。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;给小阳总买鞋子&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>撸个铁</title>
+    <link href="https://blog.cf1423.top/posts/4204eb19.html"/>
+    <id>https://blog.cf1423.top/posts/4204eb19.html</id>
+    <published>2026-10-26T05:46:01.000Z</published>
+    <updated>2026-10-26T06:28:46.513Z</updated>
+    
+    <content type="html"><![CDATA[<p>挑挑选选</p><span id="more"></span><h3 id="撸铁"><a href="#撸铁" class="headerlink" title="撸铁"></a>撸铁</h3><p>从七月份开始重拾力量训练，主要是想着能继续跑点，受伤实在是有点频繁，以及恢复实在是有点漫长了。重新拿出几年前买的弹力带和弹力圈，开始加强臀腿的力量。八月下旬，买了3KG的哑铃，加强一下上臂的力量。话说为啥没有买更高的，或者说按照体重的百分比来选，比如5KG，原因就是上半部分肌肉确实少的可怜。自我评估，标准的力量大概是不行的，所以稳健起见，还是从小重量开始。当然时候证明算是明智，不过还是略微乐观了，哑铃平举保持的时候，3KG酸爽的很。不过好在坚持下来了，一直到现在，陆续买了2KG和4KG的哑铃。</p><p>当然，中间有过小伤。跟着 <code>Keep</code> 做哑铃风车时候，胳膊嘎嘎响，第二天就感觉不得劲了。查了查有可能是肩峰撞击，所以减了减量，以及摸了些消炎药。然后结合Keep上免费的弹力带的课程以及哑铃各部分的课程，以及看了点谭成义的视频，做了个健身的小计划。当然没加入评估什么，只是自动提醒每天的日常。大致就是哑铃+弹力带的组合，时间不够的情况下，优先保证能做完的。大部分的情况就是，早上跑步，回来做半个小时的力量训练，然后上班的间隙做个拉伸。晚上回家吃完饭后，再做半个小时的训练。一整套连下来固然很好，但是时间难保证。这样算是高效利用时间了吧，唯一就是需要拿捏一下起床的时间，出门跑步的时间不能太晚。每周跟跑步一样，留出两天休息。</p><p>一直寻思着上一套哑铃，看了一下可调节的，大致是分为nuo结构，圆片式的，插片的，以及圆柱形的。材质是，水泥最便宜，其次是铸铁，再次是碳钢，最后是不锈钢。研究来研究去，基于价格因素，nuo的就不考虑了，其次插片式的，也比较贵。最便宜的就是圆片的，材质上，买电镀碳钢的。重量的话，研究了下博主的视频，一般25KG起步比较好，不过基于价格，选单边15KG的。后面练到位了可以再加。至于在哪里买，本来想着在闲鱼上买，也聊了几个人，结果要么是传家宝，要么没有回应。看了很久，淘宝和拼多多也翻了翻，品牌的也看了好几个，超亚、朗威等的，最后决定在拼多多买微瑕20KG的，对比了下1688，还是多多香，河北发货。要了一个30KG的箱子，后期加片方便，在这个多多店买比较贵点，反而是淘宝店的片比较便宜，可能材质是有点差异。不过产地都是河北，应该差不多。至于顺带研究的哑铃凳以及卧推啥的，后期再说吧，先把哑铃整明白了，然后学学硬拉。毕竟这个也可以组成杠铃。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;挑挑选选&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>1111 无事发生</title>
+    <link href="https://blog.cf1423.top/posts/afb4f9e0.html"/>
+    <id>https://blog.cf1423.top/posts/afb4f9e0.html</id>
+    <published>2026-10-23T01:59:29.000Z</published>
+    <updated>2026-10-23T03:34:46.764Z</updated>
+    
+    <content type="html"><![CDATA[<p>流水</p><span id="more"></span><h3 id="冷清"><a href="#冷清" class="headerlink" title="冷清"></a>冷清</h3><p>今年的购物节感觉力度不大，想买的几乎没啥便宜的，大概也是因为隔三差五的发券，大家已经见怪不怪了吧。低价年年有，好价越来越难凑。索性放弃，确实拼多多更具普适性的性价比。</p><p>这周腘绳肌继续不舒服中，感觉略微有点沮丧。以为好利索了，没想到只是没爆发，大概疲劳管理不够吧。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;流水&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>看杂技</title>
+    <link href="https://blog.cf1423.top/posts/c8c2a801.html"/>
+    <id>https://blog.cf1423.top/posts/c8c2a801.html</id>
+    <published>2026-10-12T00:31:02.000Z</published>
+    <updated>2026-10-12T08:59:44.625Z</updated>
+    
+    <content type="html"><![CDATA[<p>唉，车子刮了</p><span id="more"></span><h3 id="杂技之旅"><a href="#杂技之旅" class="headerlink" title="杂技之旅"></a>杂技之旅</h3><p>5号早上出发，四点多起床，五点出发，带上了几个熟鸡蛋，路上车不是很多。中间在齐河的停车区停留了一下，补了补能，继续出发。</p><p>到了吴桥之后，在路边等了下闲鱼的票，然后就到了停车场。拿着票换江湖剧院的座位，准备完成就开始游园了。先看到猴子，感觉一般般，然后是吹破天，看完之后，真是艹，还是人家会卖东西，表现那么几分钟，剩下的核心就是卖葫芦丝。后面小阳总玩开了NPC，赚银票。阳夫人去看了其他的杂技表演，我带着二宝随处溜达。因为可以自由出入，所以去车子里拿了方便面，准备吃午饭。下午继续逛逛，二宝有些困了，在杂技小院等的时候有些哭闹。好不容易看完，睡着了，看着点，去鬼手居排队。离着开场还有一个小时，人已经很多了。后面进去之后，看完了表演，还是不错的。玩的就是手法和引导，确实是娴熟。</p><p>出来之后，去杂技博物馆看了一下，准备找地方吃晚饭。阳夫人事先做好了攻略，去了一家烤骨头的店。只是可能吃的太饱的原因或者别的，骨头啃了两三个就饱了，鉴于大家肚子不太想，水果没有拿，简单煮了些菜吃。然后回江湖剧院准备看表演。整个表演大概一个多小时，应该是分篇章的，事先也没看攻略和介绍，现场看还是挺带劲的，E区座位不贵，中间区域没坐满，开场了可以坐过去，视角会更好。印象比较深刻的，一个是抖空竹很有意思，另外一个就是高空类的两个表演了：一个是拉着布飞行的，一个是利用绳索飞行和空接。</p><p>晚上在景县住宿，好在不远，到了之后，感觉这个如家华驿真的是一般般，很一般。</p><h3 id="返程"><a href="#返程" class="headerlink" title="返程"></a>返程</h3><p>早上起来去补个能，顺便在这小县城广场上转了三公里。早饭吃的板面，然后返程。回去的路上，去科技馆逛了一下，然后我去充电。结果好死不死，在充电场倒车的时候，刮到了旁边的货车，货车基本上没有啥问题，而我的车就不太好了。唉，刚修好了车，现在又得去修车。叫了济南的保险过来勘察现场，又因为需要联系车主，给交警打了电话。好在车主赶到了，说没啥事，就走了。</p><p>科技馆倒是玩的不过，小阳总在三楼逛展，我带着二宝去二楼的儿童乐园玩。一直到下午四点半结束，二宝还没玩够。晚上大概九点多到的家，吃点东西就休息了。</p><p>第二天起来去修车，又是一顿折腾。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;唉，车子刮了&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>国庆家里蹲</title>
+    <link href="https://blog.cf1423.top/posts/6791a4d5.html"/>
+    <id>https://blog.cf1423.top/posts/6791a4d5.html</id>
+    <published>2026-10-12T00:30:38.000Z</published>
+    <updated>2026-10-12T08:59:51.796Z</updated>
+    
+    <content type="html"><![CDATA[<p>放假啦</p><span id="more"></span><h3 id="国庆节"><a href="#国庆节" class="headerlink" title="国庆节"></a>国庆节</h3><p>由于中秋车被追尾，问了好几天，车没修好，看来国庆出行计划要推迟或者取消。索性，既来之则安之，1号让小阳总完成作业，2号去乐园玩了一下午，主要是抓鱼和小螃蟹。3号晚上书法，4号去接到通知去提车。出游计划因为推后了，大部分的行程取消，改为去吴桥杂技大世界玩两天。感谢万能的闲鱼，在上面买到了套票，比官方要便宜。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;放假啦&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>月儿圆，跑个比赛</title>
+    <link href="https://blog.cf1423.top/posts/b6a622dc.html"/>
+    <id>https://blog.cf1423.top/posts/b6a622dc.html</id>
+    <published>2026-09-29T00:48:40.000Z</published>
+    <updated>2026-09-29T01:47:32.026Z</updated>
+    
+    <content type="html"><![CDATA[<p>没想到很顺利！</p><span id="more"></span><h3 id="小比赛"><a href="#小比赛" class="headerlink" title="小比赛"></a>小比赛</h3><p>本来没想着要报名的，最后几天群主说要不去玩玩，离着不远，当天往返，于是稀里糊涂报了名。不过瞅着这一个月的状态不咋地，比如距离上次比赛已经一年半，又比如碳板也有一年半没穿了。以及本年度，半程基本上没有跑过，所以周二拿出碳板跑了六公里，不出意外，小腿疼。心里有点嘀咕了，再加上跑完膝盖略微有点不舒服，所以到底怎么跑还是有点疑虑。</p><p>比赛定在中秋节假期最后一天，让武老师去领物了，晚上才得空整理。定了4点的闹钟，根据以前整理的便签，开始整理装备。这里面肌贴离了大功劳，全程没有脱落，而且跑完没有不适感，除了酸胀以外。主要跟着B站上的视频学了一下各个部位的肌贴的打法，然后决定在膝盖和髂胫束都贴上。发现压缩裤没有洗，赶紧洗洗，晾上。一切就绪，静待起床。睡觉之前，有点饿，出去买了袋全麦面包，吃了两片。想着和武老师一起跑，感觉他应该有所追求，因此穿上了碳板。</p><p>4点多起床，有点晚了，煮上面条，不过胃口不太好，而且还有点拉肚子。吃了片面包以及肠炎宁，拿上保温杯和西瓜，出发。到了之后，开始上厕所，换衣服，存包，然后再上厕所，检录。静待起跑，略微有点小忐忑。准备了两支能量胶，略微有点少。后半段补了一小段香蕉。因为比较靠后，起跑后，慢慢找位置，第二公里把速度提上去，保持在420-418。基本上全程都在这个速度，最终完赛也是420，看了下时间分段，第二个五公里用时最短，第三个和第四个依次满了几秒。也符合实际的情况，很久没跑强度，身体不太适应。平均心率167，不算高，但是迈不动了。最后两公里，让武老师单飞了，我这里有点吃，只能尽力保持住步频。跑到21公里多，才加了点速度，聊胜于无，132完赛，比较顺利。没有恶心，有点疲劳，吃了两根香蕉，喝了一罐饮料，等着其他人跑完，一起吃瓜回家。</p><h3 id="大事故"><a href="#大事故" class="headerlink" title="大事故"></a>大事故</h3><p>这里不得不提，为什么没去领物。因为假期前一天下班的时候，阳夫人开车的时候，被追尾了。傍晚发生，车流量大，人都没事，看着不是很严重，尾门和保险杠估计是要换了。等着处理完，叫上拖车，到家都快十点了。第二天开始处理维修的事情，中秋以及国庆出游的计划有点被打乱了。中秋节三天假期，没有出去，都是在家里。好巧不巧，阳夫人和小阳总的肚子不太舒服，加上作业什么的，本来想着出去，也不用了。另外还忘记拿课本了，第二天去拿课本，去诊所，基本上就这么流程了。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;没想到很顺利！&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>养鱼</title>
+    <link href="https://blog.cf1423.top/posts/cc50d774.html"/>
+    <id>https://blog.cf1423.top/posts/cc50d774.html</id>
+    <published>2026-09-20T01:53:17.000Z</published>
+    <updated>2026-09-20T07:38:18.346Z</updated>
+    
+    <content type="html"><![CDATA[<p>🐟</p><span id="more"></span><h3 id="养鱼"><a href="#养鱼" class="headerlink" title="养鱼"></a>养鱼</h3><p>本来没想着要养的。暑期里小阳总从河里捞的鱼和螺一直放在阳台的盆上，虽然也换水啥的，但是这两天可能忙没顾上，水有点发臭，当然这期间小鱼们虽然活的很坚强，但是也在陆陆续续阵亡。所以爷爷就给倒了，结果好心办坏事。没有问过他，早上起床后，看到了，心情直接爆炸。情绪激动的控诉，也有点开导不来。上学也迟到了点，最后还是我和阳夫人跟他说明了底线，这个事情不足以让你心情差到不上学。我上班之后，趁着上厕所的工夫，问了问公司养鱼的大佬们，要了鱼缸等的链接。从多多少下单买了个30缸和增压过滤器，然后晚上又在豆包AI的指导下，买了水草、鱼和虾等，就当给小阳总试试手了。周六鱼缸和过滤器就到了，然后虾也到了。不过千防万防，没防住二宝激动的小手手，进去开始玩水了，😂。好在小阳总没介意，不过后面得买个盖子预防一下。</p><p>这周中秋放假调休开始，周六因为上半天，所以相当于没啥休息了。早上跑了个稍微快的长距离，也不多，16公里，就停下了。不想跑太多受伤，果然到周日早上起床，感觉就挺累的，去操场溜达了六公里就打道回府了，配速553，不想跑，看着身体状态，及时停下，避免陷入受伤康复复跑的循环。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;🐟&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>逐渐日常化</title>
+    <link href="https://blog.cf1423.top/posts/f093463.html"/>
+    <id>https://blog.cf1423.top/posts/f093463.html</id>
+    <published>2026-09-14T02:53:30.000Z</published>
+    <updated>2026-09-14T03:18:55.428Z</updated>
+    
+    <content type="html"><![CDATA[<p>无事发生</p><span id="more"></span><h3 id="日常"><a href="#日常" class="headerlink" title="日常"></a>日常</h3><p>这周开始陆续步入正轨，小阳总开始适应初中生活，上下学自己搞定；二宝接送也开始常态化，适应的挺快，就是希望食谱能扩大点，把饭吃饱饱。</p><p>我这边的生活日常就是三点一线，唯一不好的就是经济不行，公司这营收太差，又得降本增效。领导应承下来，再拉大家开个会，表示个同情，然后就准备动刀子了。生活方面，倒是有些时间了，小阳总上晚自习，所以回家得九点多了。饭后的时间主要是陪二宝玩，以及做做运动。</p><p>快到中秋和国庆了，计划一下旅游线路，荷包吃紧，但是放松还是必要的。初步计划去看一下吴桥杂技，然后再领略一下东太行的风光，基本就这样了。当然，酒店还是不好找，是我的问题，财政紧张。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;无事发生&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>换季患疾</title>
+    <link href="https://blog.cf1423.top/posts/3524b8a5.html"/>
+    <id>https://blog.cf1423.top/posts/3524b8a5.html</id>
+    <published>2026-09-07T08:29:30.000Z</published>
+    <updated>2026-09-07T09:40:12.046Z</updated>
+    
+    <content type="html"><![CDATA[<p>秋天真来了</p><span id="more"></span><h3 id="拉肚子"><a href="#拉肚子" class="headerlink" title="拉肚子"></a>拉肚子</h3><p>自从八月下旬以来，肚子就开始时不时的不舒服，吃啥拉啥。只要凉了一点，胃就不舒服，有时候肚子痛。去卫生室拿了点三九胃泰和达喜喝喝，感觉好那么一点。就是水果啥的还不敢吃，啤酒啥的就更不用想了。</p><p>最近开始力量练习，主要还是跑不了很多，所以加强一下力量，积累得多了，也会反哺于有氧。想着还是减少受伤，以及让体态更好点。以塑形为主，增肌为辅，毕竟是不是肚子不好，蛋白质感觉也比较难积累。一开始从弹力带和弹力圈以及引体向上开始的，最近从最小的2kg哑铃开始，目前已经可以用4kg的了，慢慢加吧。看了点哑铃训练的视频，不过一整套哑铃下来，价格还是太贵了。等双11看看吧，目前来看，增加次数比较可行。这两周还是有效果，至少上臂曲臂的时候，有增大，但是松开还是有点瘦。</p><h3 id="开学"><a href="#开学" class="headerlink" title="开学"></a>开学</h3><p>这周中俩崽崽正式开学，小阳总这边先军训两天多。第一天相对简单，也不算累，但是吃得没那么好，回家呦呵着饿。对了，晚自习回家，所以第一天晚上，有点不放心，骑车打算去看看。不过到了路口，小伙自己轻松愉快的回来了。第二天晚上，自己回来说累的要命，中午在吃完饭就在小餐桌睡着了。当然，怕他饿，晚上我提前煎了两个鸡蛋，小阳总没吃，说今天吃的挺好的。那总算是放心了。这周结束，犒劳了一杯杨枝甘露，以及周六下午场的《蜘蛛侠4》。</p><p>二宝表现也挺不错的，早上虽然有些起床气，但是在幼儿园比较按规矩。就是饭菜可能不太合口味，这也没办法，毕竟二宝现在吃的品类不是很多。说起变化，二宝最近玩车玩的少了，开始专于剪纸。买了点卡纸，打印出来，就是一顿剪。别说，这手上的功夫也好了，可以沿着线剪出大致的范围了。下周开始全天在学校，不知道在学校睡觉适不适应。这周六，小阳总看电影，我陪着在乐园里玩。发现稍微勇敢一点了，可以试着从海洋球的围栏上往下跳了。</p><p>周六玩到六点多，找了个馆子吃江西菜，味道不踩雷，虽说不上有多好。菜量不大，点了两个菜，一个三杯鸡基本上小阳总一个人扫光了。菜馆的绿豆汤不错，喝了两碗。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;秋天真来了&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>准备开学</title>
+    <link href="https://blog.cf1423.top/posts/83492041.html"/>
+    <id>https://blog.cf1423.top/posts/83492041.html</id>
+    <published>2026-09-04T00:45:31.000Z</published>
+    <updated>2026-09-04T02:13:25.162Z</updated>
+    
+    <content type="html"><![CDATA[<p>要开学了🏫。</p><span id="more"></span><h3 id="To-小阳总"><a href="#To-小阳总" class="headerlink" title="To 小阳总"></a>To 小阳总</h3><p>开学一次，长大一岁。今天你步入初中，是一个新的阶段：开始学着大人的模样在意外形，可以骑自行车上下学，有更强的自我意识……本来老父亲想要说很多，总觉得，言多必啰嗦，所以还是抽离一些，静静的观察，默默的帮助为上策。管住嘴，甩甩手，似乎更好些？这个阶段的你们，进入青春期，对于父母而言，也是备战待敌。毕竟有很多的少年少女在这个年纪，不怕死，却去寻死。</p><h3 id="To-二宝"><a href="#To-二宝" class="headerlink" title="To 二宝"></a>To 二宝</h3><p>你要上幼儿园里，爸爸、妈妈以及爷爷奶奶还是有点担心的，主要还是担心你不适应，吃穿睡以及集体的活动能否跟得上节拍。从准备入园的物品开始，我们似乎有点焦虑🍌🟢。毕竟你还没有长大，毕竟你落后一点，所以总归还是有点不舍，不安，当然我们也希望你能进步，开心。记得哥哥上幼儿园的时候，爸爸写了一大段话，但是现在似乎说不出了。千言万语，只希望你开心、快乐，健康成长。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;要开学了🏫。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>休整，夏天结束</title>
+    <link href="https://blog.cf1423.top/posts/90f3f208.html"/>
+    <id>https://blog.cf1423.top/posts/90f3f208.html</id>
+    <published>2026-08-28T01:06:30.000Z</published>
+    <updated>2026-08-28T03:40:58.192Z</updated>
+    
+    <content type="html"><![CDATA[<p>夏天快要走了……</p><span id="more"></span><h3 id="闷热"><a href="#闷热" class="headerlink" title="闷热"></a>闷热</h3><p>这周体感特别闷热，早上起来温度虽然不到30，大概在26上下的样子，但是湿度很大，直接导致跑起来喘不动。想正儿八经的恢复一下，没想到来了个地狱难度的开头，两公里就不想跑了。每当有这个念头出现的时候，赶紧放眼周边是不是有小团伙，赶上去，融进去，步调一致。一群人跑的更持久，注意力也就放在了别处。上周开始买了一对哑铃开始练练手臂力量，左右力量差距有点大，这是其一。最主要的就是力量太小了，这次买了3KG的，跟着安娜做了一个20分组，中间还得停下好几次，简直不要太酸爽。</p><p>临近开学，事情变得多了起来。一个是小阳总的暑假作业什么的需要准备，再就是升级之后，分班、办卡以及如何吃饭、睡觉。阳夫人打算是通校，不在学校里住宿，因为打听着一群孩子在学校里不学好，而且吃饭自己打饭的时候，挑食严重。所以综合比较，还是决定继续找小餐桌。另外一个就是二宝要上幼儿园，也要准备材料以及入园需要的物品，比如彩笔、黏土什么的。这倒好，粘土一买来就激发了他的兴趣，捏捏个不停。好在阳夫人巧手出万物，弄了好几个，崽崽很高兴。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;夏天快要走了……&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>河北大同游</title>
+    <link href="https://blog.cf1423.top/posts/9cedc6f1.html"/>
+    <id>https://blog.cf1423.top/posts/9cedc6f1.html</id>
+    <published>2026-08-18T03:20:19.000Z</published>
+    <updated>2026-08-19T02:11:37.172Z</updated>
+    
+    <content type="html"><![CDATA[<p>草原与石窟与塔</p><span id="more"></span><h3 id="暑假游"><a href="#暑假游" class="headerlink" title="暑假游"></a>暑假游</h3><p>一直没时间请个假陪一家子出去玩玩，这次加上周末，挤了四天的时间，去周边看看草原。其实早就开始做计划了，计划去乌兰布统玩个四五天。但是临近八月中旬，那边的天气不好是一，二是容易堵车。其他的地方，比如海拉尔还有锡林郭勒之类的，也看过，距离确实太远了，时间都在路上了。计划山西大同然后去乌兰察布好像可以，与阳夫人商量，最后决定先去河北草原天路，再去大同，这样的话，没有那么绕道。</p><p>周四下午出发，800公里的长途到张北的民宿，到的时候，已经半夜了。人困马乏，赶紧休息。初来乍到，温度确实凉爽，出发时短袖，到达时候下车就需要穿长袖了。第二天睡到自然醒，民宿旁边有很多小吃店，点了小笼包和肉夹馍以及羊杂份，价格不算便宜。吃饱喝足，出发去草原天路逛一下。提前在小红书找好了路线，不过还是有个地点选错了，这是后话。到了天路，开始上上下下的爬坡，在起点附近停车拍照。天气很好，蓝天白云，风力发电机，加上阳光，草原绝美。开了120公里，其中还绕远了20公里，就是一个地名没看清。下午四点多成功到达沽源，然后找地方吃饭。吃过晚饭，本来想去一个景区来，搜了搜没啥意思，打道回府。这返回张北走的真是惊心动魄，整个一摸黑走路，县道国道没有一个灯，倒是在二宝大便的时候，下车看了下天上有星星。单车道，会车困难，而且对向大车多。到家都半夜了，失误，下次还是打一枪换一个地方比较好。</p><p>又是自然醒，然后出发大同的云冈石窟，当天的票没有了，感谢万能的闲鱼，买到了。开车到的时候，天空有小雨，很快就停了。不过还好带了个一次性雨披，后面雨又下大了。到了之后，发现人真多是比较多，热门窟排队比较长，先看人少的。看完几个窟，也打卡了外面伸手的佛像。二宝睡着了。我在外面抱着，阳夫人和小阳总继续去热门的六号窟排队。这中间就开始下雨了，等雨停了，二宝醒了，阳夫人也快排到了。想着来都来了，我也开始排队，结果雨势渐大，虽然穿着雨披打着伞，但是压不住人多，伞和伞的相互叠加，雨水都打到裤子上了。进去了之后，里面的光线不是很好，但是壁画以及雕刻挺精美的。参观完之后，天色已黑，去大同古城找吃的。第一次来，停车有点费劲。吃了喜晋道的面条，还只能在外面点。然后出发去应县住宿，准备去看应县木塔。</p><p>应县木塔倾斜了快一千年，看上去虽然其貌不扬，但是却是是一笔文化财富。煤矿可以挖空，但是文化遗产保护性得当却可以永流传，永远生财。我们去的时候，人流量还是不少的，一个木塔能盘活周边很多人的生活。虽然遗憾不能登顶，但是看一下一层也不错，后面的佛寺里有各种造像。整体两个小时看完，但是不管云冈石窟还是应县木塔，提前做做功课比较好。</p><p>下午开始返程，路上加上休息大概十个小时左右。中间路过徐水服务区，在里面休息了一下，翻看小红书，看着建设的挺不错，特意进来。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;草原与石窟与塔&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>白浪河玩水</title>
+    <link href="https://blog.cf1423.top/posts/d79d122b.html"/>
+    <id>https://blog.cf1423.top/posts/d79d122b.html</id>
+    <published>2026-08-11T09:36:56.000Z</published>
+    <updated>2026-08-11T09:54:23.929Z</updated>
+    
+    <content type="html"><![CDATA[<p>小孩子还是玩水有意思</p><span id="more"></span><h3 id="抓鱼玩水"><a href="#抓鱼玩水" class="headerlink" title="抓鱼玩水"></a>抓鱼玩水</h3><p>这周六去保养一下车子，主要是胎压传感器有点问题，还跟新的。时间有点长，到了之后，就收拾东西去河边玩了。叫了一个车，看着地图不远，不过七拐八拐的到了村里面。当时没想到有多难到达，此为伏笔。走了一公里左右，到了玩水的地方，此为伏笔二。小孩子挺多，还有旅游的一帮人，在打水仗。工具没带够，也没带露营的装备。就带了两个小网加一个小桶，所以路边买了一个大点的网子，15块。大小宝玩的开心，小阳总去水里找鱼，阳夫人也没闲着。我看着二宝，因为受伤了不能沾水。小鱼很小，需要仔细找，小阳总找了几只还有些小的蛤蜊，太阳慢慢下山。大概玩了两个小时左右，接到4S的电话，说车已经整备好了。于是先走出河边，然后打车去取车。这时候，跟着导航走了好长一段路，比伏笔二还要远一点。</p><p>拿到车后，导航到了停车场，打开步行导航一看，还要五公里多。果断驶出，到了景区的大门口。然后步行进入，这次正门口比一开始进入小门口要远，因为小阳总没带换洗的衣服，暮色渐沉，所以小跑过去，让小阳总换上了阳夫人的运动裤。回来的路上，二宝睡着了。小阳总发挥了一下洪荒之力，抱了一段。走了很长一段时间，大概1.2公里左右，才到车子。有点饿，所以看看路上有什么吃的。买了一点炸货和炸鸡，稍微垫吧一下。到家后，煮点面条，热热的感觉很好。</p><p>周末去小阳总姥姥的老家，姥姥这次回来了，身上长了些缠腰丹。这几天热的很，所以周中下单了一台空调。正好周末安装完成，不得不说师傅们效率很高。然后我这边带了工具，接了一下线到师傅预留的开关上。凉凉的果然舒服😌。下午小阳总舅舅来了，接姥姥回去看看。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;小孩子还是玩水有意思&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>挖沙去</title>
+    <link href="https://blog.cf1423.top/posts/d9d3d9bc.html"/>
+    <id>https://blog.cf1423.top/posts/d9d3d9bc.html</id>
+    <published>2026-08-04T01:47:29.000Z</published>
+    <updated>2026-08-06T08:06:53.362Z</updated>
+    
+    <content type="html"><![CDATA[<p>逃离高温</p><span id="more"></span><h3 id="高温"><a href="#高温" class="headerlink" title="高温"></a>高温</h3><p>最近这天气绝了，早上起来就是二十八九度，室内温度直接三十度。周六临时起意，去日照看海去，吃过午饭，急急忙忙收拾东西，就出发了。</p><p>导航目的地直奔沙滩，入住都没办理。不得不说，海滨国家森林公园的沙子很细腻。不过到的有点晚，所以不让下水了，小阳总有点扫兴，只能坐在水里感受下了。二宝挖沙子挺开心，也无水里感受了一下，大概不太喜欢凉凉的感觉，还是挖沙子更安心。</p><p>一直到天黑才去酒店办理入住，到了之后，停车还是难找。放下车，办理入住。小有波澜，前台给错了房间号，我以为密码错了，试了几遍不对，又下去找前台。看着前台发的密码一样，又试了几次还是不对。又下去一趟，才知道是房间号不一样，哎，眼睛喘气。</p><p>第二天睡到自然醒，搜了一下周边然后换了一个酒店。去的路上，顺便逛了一下科技馆，真·硬核物理，场馆不大，也没啥讲解。倒是海洋球乐园孩子最多，感觉有点本末倒置，对于大一点的孩子，没啥吸引力。办完入住，去万平口3号门附近。正好可以下水，人也挺多。但是在陪着小阳总下水的过程中，好多人说有点疼。没过一会儿，小阳总手指也肿了。后来才得知有水母，去管理处涂了点明矾。总之，玩的不算尽兴。</p><p>第三天退房，去任家台赶海，中午头真是热啊，但是阳夫人兴致很高，拉着小阳总开始探险。我扶着二宝在礁石上走，结果脚下一滑，摔倒了。左腿擦掉一块皮，完犊子，下周不用想运动了。去村里的药店买的双氧水、棉签、敷料和莫匹罗星软膏。一瓶双氧水浇下去，真是酸爽啊，龇牙咧嘴。然后涂上软膏，贴上敷料。小阳总有点意兴阑珊，大概是没找到东西，不过后来，找了一些海螺和寄居蟹。36度的天气，海边虽然没那么热，但是还是不舒服。三四点左右开始返程，临走之前，去餐馆买了点吃的和喝的。晚上大概八点左右到家，换下衣物，处理下伤口，去急诊科问了一下是否有必要破伤风，然后休息。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;逃离高温&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="随笔" scheme="https://blog.cf1423.top/categories/essay/"/>
+    
+    
+    <category term="总结" scheme="https://blog.cf1423.top/tags/summary/"/>
+    
+  </entry>
+  
+</feed>

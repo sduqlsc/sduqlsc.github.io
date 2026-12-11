@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="ZMa-LWsjVoakqPiw3qrG8C5egzkb8b9XK3YvEW26liI">
+  <meta name="baidu-site-verification" content="codeva-Jw4P7TiCeK">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Varela+Round:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=PT+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.cf1423.top","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"hide","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="对这一段时间来，一直调查的方向做个总结。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Android USB 摄像头 RTMP 推流">
+<meta property="og:url" content="https://blog.cf1423.top/posts/4bac1117.html">
+<meta property="og:site_name" content="CFZZ BLOG">
+<meta property="og:description" content="对这一段时间来，一直调查的方向做个总结。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2020-04-11T02:24:59.000Z">
+<meta property="article:modified_time" content="2020-04-14T04:21:26.332Z">
+<meta property="article:author" content="木禾草">
+<meta property="article:tag" content="Android">
+<meta property="article:tag" content="RTMP">
+<meta property="article:tag" content="USB Camera">
+<meta property="article:tag" content="UVC">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.cf1423.top/posts/4bac1117.html">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.cf1423.top/posts/4bac1117.html","path":"posts/4bac1117.html","title":"Android USB 摄像头 RTMP 推流"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Android USB 摄像头 RTMP 推流 | CFZZ BLOG</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="CFZZ BLOG" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">CFZZ BLOG</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">阳之臻泽，芳而翔之</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-sitemap"><a href="/sitemap.xml" rel="section"><i class="fa fa-sitemap fa-fw"></i>站点地图</a></li><li class="menu-item menu-item-commonweal"><a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>公益 404</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#UVC-Camera"><span class="nav-number">1.</span> <span class="nav-text">UVC Camera</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#RTMP"><span class="nav-number">2.</span> <span class="nav-text">RTMP</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9D%91"><span class="nav-number">3.</span> <span class="nav-text">坑</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#AndroidUSBCamera"><span class="nav-number">3.1.</span> <span class="nav-text">AndroidUSBCamera</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#JavaCV"><span class="nav-number">3.2.</span> <span class="nav-text">JavaCV</span></a></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">4.</span> <span class="nav-text">测试服务器</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BC%98%E5%8C%96"><span class="nav-number">5.</span> <span class="nav-text">优化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">6.</span> <span class="nav-text">结语</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%8F%82%E8%80%83"><span class="nav-number">7.</span> <span class="nav-text">参考</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="木禾草"
+      src="/images/avatar.png">
+  <p class="site-author-name" itemprop="name">木禾草</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">417</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/sduqlsc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;sduqlsc" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fab fa-github fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://weibo.com/2084612207" title="Weibo → https:&#x2F;&#x2F;weibo.com&#x2F;2084612207" rel="noopener me external nofollow noreferrer" target="_blank"><i class="fab fa-weibo fa-fw"></i></a>
+      </span>
+  </div>
+<div style="">
+  <canvas id="canvas" style="width:60%;">当前浏览器不支持canvas，请更换浏览器后再试</canvas>
+</div>
+<script>
+(function(){
+
+   var digit=
+    [
+        [
+            [0,0,1,1,1,0,0],
+            [0,1,1,0,1,1,0],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,0,1,1,0],
+            [0,0,1,1,1,0,0]
+        ],//0
+        [
+            [0,0,0,1,1,0,0],
+            [0,1,1,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [1,1,1,1,1,1,1]
+        ],//1
+        [
+            [0,1,1,1,1,1,0],
+            [1,1,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,0,0],
+            [0,0,1,1,0,0,0],
+            [0,1,1,0,0,0,0],
+            [1,1,0,0,0,0,0],
+            [1,1,0,0,0,1,1],
+            [1,1,1,1,1,1,1]
+        ],//2
+        [
+            [1,1,1,1,1,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,0,0,1,1,0],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,1,1,0]
+        ],//3
+        [
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,1,0],
+            [0,0,1,1,1,1,0],
+            [0,1,1,0,1,1,0],
+            [1,1,0,0,1,1,0],
+            [1,1,1,1,1,1,1],
+            [0,0,0,0,1,1,0],
+            [0,0,0,0,1,1,0],
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,1,1]
+        ],//4
+        [
+            [1,1,1,1,1,1,1],
+            [1,1,0,0,0,0,0],
+            [1,1,0,0,0,0,0],
+            [1,1,1,1,1,1,0],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,1,1,0]
+        ],//5
+        [
+            [0,0,0,0,1,1,0],
+            [0,0,1,1,0,0,0],
+            [0,1,1,0,0,0,0],
+            [1,1,0,0,0,0,0],
+            [1,1,0,1,1,1,0],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,1,1,0]
+        ],//6
+        [
+            [1,1,1,1,1,1,1],
+            [1,1,0,0,0,1,1],
+            [0,0,0,0,1,1,0],
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,0,0],
+            [0,0,0,1,1,0,0],
+            [0,0,1,1,0,0,0],
+            [0,0,1,1,0,0,0],
+            [0,0,1,1,0,0,0],
+            [0,0,1,1,0,0,0]
+        ],//7
+        [
+            [0,1,1,1,1,1,0],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,1,1,0],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,1,1,0]
+        ],//8
+        [
+            [0,1,1,1,1,1,0],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [1,1,0,0,0,1,1],
+            [0,1,1,1,0,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,0,1,1],
+            [0,0,0,0,1,1,0],
+            [0,0,0,1,1,0,0],
+            [0,1,1,0,0,0,0]
+        ],//9
+        [
+            [0,0,0,0,0,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,0,0,0,0,0],
+            [0,0,0,0,0,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,1,1,1,0,0],
+            [0,0,0,0,0,0,0]
+        ]//:
+    ];
+
+var canvas = document.getElementById('canvas');
+
+if(canvas.getContext){
+    var cxt = canvas.getContext('2d');
+    //声明canvas的宽高
+    var H = 100,W = 700;
+    canvas.height = H;
+    canvas.width = W;
+    cxt.fillStyle = '#f00';
+    cxt.fillRect(10,10,50,50);
+
+    //存储时间数据
+    var data = [];
+    //存储运动的小球
+    var balls = [];
+    //设置粒子半径
+    var R = canvas.height/20-1;
+    (function(){
+        var temp = /(\d)(\d):(\d)(\d):(\d)(\d)/.exec(new Date());
+        //存储时间数字，由十位小时、个位小时、冒号、十位分钟、个位分钟、冒号、十位秒钟、个位秒钟这7个数字组成
+        data.push(temp[1],temp[2],10,temp[3],temp[4],10,temp[5],temp[6]);
+    })();
+
+    /*生成点阵数字*/
+    function renderDigit(index,num){
+        for(var i = 0; i < digit[num].length; i++){
+            for(var j = 0; j < digit[num][i].length; j++){
+                if(digit[num][i][j] == 1){
+                    cxt.beginPath();
+                    cxt.arc(14*(R+2)*index + j*2*(R+1)+(R+1),i*2*(R+1)+(R+1),R,0,2*Math.PI);
+                    cxt.closePath();
+                    cxt.fill();
+                }
+            }
+        }
+    }
+
+    /*更新时钟*/
+    function updateDigitTime(){
+        var changeNumArray = [];
+        var temp = /(\d)(\d):(\d)(\d):(\d)(\d)/.exec(new Date());
+        var NewData = [];
+        NewData.push(temp[1],temp[2],10,temp[3],temp[4],10,temp[5],temp[6]);
+        for(var i = data.length-1; i >=0 ; i--){
+            //时间发生变化
+            if(NewData[i] !== data[i]){
+                //将变化的数字值和在data数组中的索引存储在changeNumArray数组中
+                changeNumArray.push(i+'_'+(Number(data[i])+1)%10);
+            }
+        }
+        //增加小球
+        for(var i = 0; i< changeNumArray.length; i++){
+            addBalls.apply(this,changeNumArray[i].split('_'));
+        }
+        data = NewData.concat();
+    }
+
+    /*更新小球状态*/
+    function updateBalls(){
+        for(var i = 0; i < balls.length; i++){
+            balls[i].stepY += balls[i].disY;
+            balls[i].x += balls[i].stepX;
+            balls[i].y += balls[i].stepY;
+            if(balls[i].x > W + R || balls[i].y > H + R){
+                balls.splice(i,1);
+                i--;
+            }
+        }
+    }
+
+    /*增加要运动的小球*/
+    function addBalls(index,num){
+        var numArray = [1,2,3];
+        var colorArray =  ["#3BE","#09C","#A6C","#93C","#9C0","#690","#FB3","#F80","#F44","#C00"];
+        for(var i = 0; i < digit[num].length; i++){
+            for(var j = 0; j < digit[num][i].length; j++){
+                if(digit[num][i][j] == 1){
+                    var ball = {
+                        x:14*(R+2)*index + j*2*(R+1)+(R+1),
+                        y:i*2*(R+1)+(R+1),
+                        stepX:Math.floor(Math.random() * 4 -2),
+                        stepY:-2*numArray[Math.floor(Math.random()*numArray.length)],
+                        color:colorArray[Math.floor(Math.random()*colorArray.length)],
+                        disY:1
+                    };
+                    balls.push(ball);
+                }
+            }
+        }
+    }
+
+    /*渲染*/
+    function render(){
+        //重置画布宽度，达到清空画布的效果
+        canvas.height = 100;
+        //渲染时钟
+        for(var i = 0; i < data.length; i++){
+            renderDigit(i,data[i]);
+        }
+        //渲染小球
+        for(var i = 0; i < balls.length; i++){
+            cxt.beginPath();
+            cxt.arc(balls[i].x,balls[i].y,R,0,2*Math.PI);
+            cxt.fillStyle = balls[i].color;
+            cxt.closePath();
+            cxt.fill();
+        }
+    }
+
+    clearInterval(oTimer);
+    var oTimer = setInterval(function(){
+        //更新时钟
+        updateDigitTime();
+        //更新小球状态
+        updateBalls();
+        //渲染
+        render();
+    },50);
+}
+
+})();
+</script>
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.cf1423.top/posts/4bac1117.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.png">
+      <meta itemprop="name" content="木禾草">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="CFZZ BLOG">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Android USB 摄像头 RTMP 推流 | CFZZ BLOG">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Android USB 摄像头 RTMP 推流
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2020-04-11 10:24:59" itemprop="dateCreated datePublished" datetime="2020-04-11T10:24:59+08:00">2020-04-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2020-04-14 12:21:26" itemprop="dateModified" datetime="2020-04-14T12:21:26+08:00">2020-04-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/tutorials/" itemprop="url" rel="index"><span itemprop="name">教程</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/tutorials/digital-life/" itemprop="url" rel="index"><span itemprop="name">数字生活</span></a>
+        </span>
+    </span>
+
+  
+
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>对这一段时间来，一直调查的方向做个总结。</p>
+<span id="more"></span>
+
+<h4 id="UVC-Camera"><a href="#UVC-Camera" class="headerlink" title="UVC Camera"></a>UVC Camera</h4><p>Android 设备要连接 USB 外置摄像头，需要对接 <code>UVC</code> 协议，这方面，大多数推荐的库为 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/saki4510t/UVCCamera"><code>saki4510t/UVCCamera</code></a>。绝大多数的第三方库都基于此库进行修改、完善和封装。</p>
+<blockquote>
+<p>百度百科：UVC全称为 USB Video Class，即：USB视频类，是一种为USB视频捕获设备定义的协议标准。是Microsoft与另外几家设备厂商联合推出的为USB视频捕获设备定义的协议标准，已成为USB org标准之一。</p>
+</blockquote>
+<h4 id="RTMP"><a href="#RTMP" class="headerlink" title="RTMP"></a>RTMP</h4><p>通用的流程一般就是调用 <kbd>Camera/Camera2</kbd> 以及麦克风进行音视频采集之后合成推流 <a href="#refer-anchor"><sup>1</sup></a>：</p>
+<div id="flowchart-0" class="flow-chart"></div>
+
+<p>Android 上支持流媒体解析或推流的库主要有以下几个：</p>
+<ul>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/begeekmyfriend/yasea">yasea</a><ul>
+<li>纯 Java 编译</li>
+<li>不支持 UVC</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/tsingsee/EasyRTMP">EasyRTMP</a><ul>
+<li>平台支持：Windows、Linux、ARM(各种交叉编译工具链)、Android、iOS</li>
+<li>支持 UVC</li>
+<li>收费</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/pedroSG94/rtmp-rtsp-stream-client-java">rtmp-rtsp-stream-client-java</a><ul>
+<li>支持 RTMP、RTSP</li>
+<li>Java 编写</li>
+<li>不支持 UVC</li>
+</ul>
+</li>
+<li>Native - 通过 JNI 调用 C++，不支持 UVC<ul>
+<li>librtmp&#x2F;RTMPDump，参考 <a href="#refer-anchor"><sup>1</sup></a></li>
+<li>ffmpeg，参考 <a href="#refer-anchor"><sup>2</sup></a></li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/jiangdongguo/AndroidUSBCamera">AndroidUSBCamera</a><ul>
+<li>基于 <code>saki4510t</code></li>
+<li>USB 摄像头 (UVC) 视频录制和图片抓拍，支持边推流边录像</li>
+<li>需手动适配设备本身的 Camera</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/bytedeco/javacv/">JavaCV</a><ul>
+<li>用 JNI 封装了OpenCV，FFmpeg，libdc1394，PGR FlyCapture，OpenKinect，librealsense，CL PS3 Eye Driverx，videoInput，ARToolKitPlus以及flandmark 等的接口，从而为 Java 操作提供便捷方式</li>
+<li>全平台支持 RTMP、RTSP</li>
+<li>因为有 opencv，所以可以做图像处理方面的工作</li>
+<li>不支持 UVC</li>
+</ul>
+</li>
+<li>其他SDK<ul>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.daniulive.com/">大牛直播 SDK</a></li>
+<li>金山云等</li>
+</ul>
+</li>
+</ul>
+<p>所以，综上考虑一下，采用 <kbd>AndroidUSBCamera</kbd>+<kbd>JavaCV</kbd>是一个很好的方式，一个负责画面展示，一个负责音频以及数据解析：<br>本身 <code>AndroidUSBCamera</code> 提供预览接口，所以我们可以设置变量在录制时通过 <code>setOnPreviewFrameListener</code> 处理传来的视频 <code>nv21</code> 信息；而 <code>JavaCV</code> 则可以处理音频数据，然后借助 <code>ffmpeg</code> 合成推流。主要参考就是示例工程中的 <code>RecordActivity</code> <a href="#refer-anchor"><sup>3</sup></a>。</p>
+<h4 id="坑"><a href="#坑" class="headerlink" title="坑"></a>坑</h4><h5 id="AndroidUSBCamera"><a href="#AndroidUSBCamera" class="headerlink" title="AndroidUSBCamera"></a>AndroidUSBCamera</h5><p>这个 <code>saki4510t UVCCamera</code> 的依赖库最好还是直接下载 <code>aar</code> 和 <code>jar</code> 更快一些，也避免一些编译错误。</p>
+<h5 id="JavaCV"><a href="#JavaCV" class="headerlink" title="JavaCV"></a>JavaCV</h5><p>因为是全平台的，所以最好删减一下，但是在使用过程中，会爆出 <code>couldn&#39;t find &quot;libjniavutil.so&quot;</code> <a href="#refer-anchor"><sup>5</sup></a> 的错误，我这边的解决方式为：</p>
+<figure class="highlight gradle"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">ndk &#123;</span><br><span class="line">    abiFilters <span class="string">&#x27;armeabi-v7a&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">compile</span> <span class="keyword">group</span>: <span class="string">&#x27;org.bytedeco&#x27;</span>, name: <span class="string">&#x27;javacv&#x27;</span>, version: <span class="string">&#x27;1.4.4&#x27;</span></span><br><span class="line"><span class="keyword">compile</span> <span class="keyword">group</span>: <span class="string">&#x27;org.bytedeco.javacpp-presets&#x27;</span>, name: <span class="string">&#x27;opencv&#x27;</span>, version: <span class="string">&#x27;4.0.1-1.4.4&#x27;</span>, classifier: <span class="string">&#x27;android-arm&#x27;</span></span><br><span class="line"><span class="keyword">compile</span> <span class="keyword">group</span>: <span class="string">&#x27;org.bytedeco.javacpp-presets&#x27;</span>, name: <span class="string">&#x27;opencv&#x27;</span>, version: <span class="string">&#x27;4.0.1-1.4.4&#x27;</span>, classifier: <span class="string">&#x27;android-arm64&#x27;</span></span><br><span class="line"><span class="keyword">compile</span> <span class="keyword">group</span>: <span class="string">&#x27;org.bytedeco.javacpp-presets&#x27;</span>, name: <span class="string">&#x27;ffmpeg&#x27;</span>, version: <span class="string">&#x27;4.1-1.4.4&#x27;</span>, classifier: <span class="string">&#x27;android-arm&#x27;</span></span><br><span class="line"><span class="keyword">compile</span> <span class="keyword">group</span>: <span class="string">&#x27;org.bytedeco.javacpp-presets&#x27;</span>, name: <span class="string">&#x27;ffmpeg&#x27;</span>, version: <span class="string">&#x27;4.1-1.4.4&#x27;</span>, classifier: <span class="string">&#x27;android-arm64&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h4 id="测试服务器"><a href="#测试服务器" class="headerlink" title="测试服务器"></a>测试服务器</h4><ul>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/ossrs/srs#usage">OSSRS SRS</a> - 支持 RTMP&#x2F;HLS&#x2F;WebRTC&#x2F;SRT&#x2F;GB28181</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/illuspas/nginx-rtmp-win32">nginx-rtmp-win32</a> - Windows 下开箱即用，比较简单</li>
+<li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/illuspas/Node-Media-Server">Node-Media-Server</a> + <code>flvjs</code></li>
+</ul>
+<h4 id="优化"><a href="#优化" class="headerlink" title="优化"></a>优化</h4><p>这里需要对 <code>ffmpeg</code> 的参数有所了解，通过一些控制参数来降低推流的延迟<a href="#refer-anchor"><sup>7</sup></a>：</p>
+<ul>
+<li>关闭 sync-lookahead</li>
+<li>降低 rc-lookahead，但别小于 10,默认是 -1</li>
+<li>降低 threads(比如从 12 降到 6)</li>
+<li>禁用 rc-lookahead</li>
+<li>禁用 b-frames</li>
+<li>缩小 GOP</li>
+<li>开启 x264 的 -preset fast&#x2F;faster&#x2F;verfast&#x2F;superfast&#x2F;ultrafast 参数</li>
+<li>使用 -tune zerolatency 参数</li>
+</ul>
+<p>具体到 <code>JavaCV</code> 代码中<a href="#refer-anchor"><sup>9</sup></a>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// FFmpegFrameRecorder(String filename, int imageWidth, int imageHeight,</span></span><br><span class="line"><span class="comment">// int audioChannels) fileName可以是本地文件（会自动创建），也可以是RTMP路径（发布到流媒体服务器）</span></span><br><span class="line"><span class="comment">// imageWidth = width （为捕获器设置宽） imageHeight = height （为捕获器设置高）</span></span><br><span class="line"><span class="comment">// audioChannels = 2（立体声）；1（单声道）；0（无音频）</span></span><br><span class="line">recorder = <span class="keyword">new</span> <span class="title class_">FFmpegFrameRecorder</span>(ffmpeg_link, imageWidth, imageHeight, <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 该参数用于降低延迟 参考FFMPEG官方文档：https://trac.ffmpeg.org/wiki/StreamingGuide</span></span><br><span class="line"><span class="comment">// 官方原文参考：ffmpeg -f dshow -i video=&quot;Virtual-Camera&quot; -vcodec libx264</span></span><br><span class="line"><span class="comment">// -tune zerolatency -b 900k -f mpegts udp://10.1.0.102:1234</span></span><br><span class="line">recorder.setVideoOption(<span class="string">&quot;tune&quot;</span>, <span class="string">&quot;zerolatency&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 权衡quality(视频质量)和encode speed(编码速度) values(值)：</span></span><br><span class="line"><span class="comment">// ultrafast(终极快),superfast(超级快), veryfast(非常快), faster(很快), fast(快),</span></span><br><span class="line"><span class="comment">// medium(中等), slow(慢), slower(很慢), veryslow(非常慢)</span></span><br><span class="line"><span class="comment">// ultrafast(终极快)提供最少的压缩（低编码器CPU）和最大的视频流大小；而veryslow(非常慢)提供最佳的压缩（高编码器CPU）的同时降低视频流的大小</span></span><br><span class="line"><span class="comment">// 参考：https://trac.ffmpeg.org/wiki/Encode/H.264 官方原文参考：-preset ultrafast</span></span><br><span class="line"><span class="comment">// as the name implies provides for the fastest possible encoding. If</span></span><br><span class="line"><span class="comment">// some tradeoff between quality and encode speed, go for the speed.</span></span><br><span class="line"><span class="comment">// This might be needed if you are going to be transcoding multiple</span></span><br><span class="line"><span class="comment">// streams on one machine.</span></span><br><span class="line">recorder.setVideoOption(<span class="string">&quot;preset&quot;</span>, <span class="string">&quot;ultrafast&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 参考转流命令: ffmpeg</span></span><br><span class="line"><span class="comment">// -i&#x27;udp://localhost:5000?fifo_size=1000000&amp;overrun_nonfatal=1&#x27; -crf 30</span></span><br><span class="line"><span class="comment">// -preset ultrafast -acodec aac -strict experimental -ar 44100 -ac</span></span><br><span class="line"><span class="comment">// 2-b:a 96k -vcodec libx264 -r 25 -b:v 500k -f flv &#x27;rtmp://wowza</span></span><br><span class="line"><span class="comment">// serverIP/live/cam0&#x27; -crf 30</span></span><br><span class="line"><span class="comment">// -设置内容速率因子,这是一个x264的动态比特率参数，它能够在复杂场景下(使用不同比特率，即可变比特率)保持视频质量；</span></span><br><span class="line"><span class="comment">// 可以设置更低的质量(quality)和比特率(bit rate),参考Encode/H.264 -preset ultrafast</span></span><br><span class="line"><span class="comment">// -参考上面preset参数，与视频压缩率(视频大小)和速度有关,需要根据情况平衡两大点：压缩率(视频大小)，编/解码速度 -acodec</span></span><br><span class="line"><span class="comment">// aac -设置音频编/解码器 (内部AAC编码) -strict experimental</span></span><br><span class="line"><span class="comment">// -允许使用一些实验的编解码器(比如上面的内部AAC属于实验编解码器) -ar 44100 设置音频采样率(audio sample</span></span><br><span class="line"><span class="comment">// rate) -ac 2 指定双通道音频(即立体声) -b:a 96k 设置音频比特率(bit rate) -vcodec libx264</span></span><br><span class="line"><span class="comment">// 设置视频编解码器(codec) -r 25 -设置帧率(frame rate) -b:v 500k -设置视频比特率(bit</span></span><br><span class="line"><span class="comment">// rate),比特率越高视频越清晰,视频体积也会变大,需要根据实际选择合理范围 -f flv</span></span><br><span class="line"><span class="comment">// -提供输出流封装格式(rtmp协议只支持flv封装格式) &#x27;rtmp://FMS server</span></span><br><span class="line"><span class="comment">// IP/live/cam0&#x27;-流媒体服务器地址</span></span><br><span class="line">recorder.setVideoOption(<span class="string">&quot;crf&quot;</span>, <span class="string">&quot;25&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2000 kb/s, 720P视频的合理比特率范围</span></span><br><span class="line">recorder.setVideoBitrate(<span class="number">2000000</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 音频比特率</span></span><br><span class="line"><span class="comment">//recorder.setAudioBitrate(192000);</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 最高质量</span></span><br><span class="line"><span class="comment">//recorder.setAudioQuality(0);</span></span><br><span class="line">recorder.setSampleRate(sampleAudioRateInHz);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 双通道(立体声) -- 注意：立体声和单声道处理方法不一样</span></span><br><span class="line"><span class="comment">// recorder.setAudioChannels(2);</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h4 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h4><p>从前年直播答题开始的预热，到去年抖音、快手的直播、连麦、短视频、KOL 带货等的推动，加之现在疫情期间在线授课、远程工作的加持，借助 4&#x2F;5G 网络，这算是当前一直很火热的领域了；以前觉得集成集成一个就行，而现在用户经过培育之后，体验方面要求也越来越高，稳定性、安全性更不用说了，真是需要积累的。这也算是一种倒逼吧。<br>经过这段时间的摸索，感觉流媒体技术方面是个很大的“坑”——网上的资料大部分都是初级的入门教程，却没有一个深入的讲解，绝大部分不能用于生产环境。除去说的资源和教程少，单单拿出的细分领域也多，而协议更多，比如 RTMP、RTSP、HLS、webRTC……以及还要对各家的摄像头和 NVR 的对接要做的了然于胸。深深感觉到自己的菜，自研的话技术壁垒确实高，入门曲线特别抖，核心代码一般都是 C++，而且还要交叉编译到各个平台，😵。而借助开源库虽然可以实现一些功能，但是要改动的话还是要对一些库做功课，这个不是一朝一夕的功夫，如果有个带头大哥真是再好不过。</p>
+<h4 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h4><div id="refer-anchor"></div>
+
+<ul>
+<li>[1] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.cnblogs.com/haibindev/p/8989218.html">NDK C++开发Android端RTMP直播推流程序</a></li>
+<li>[2] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.jishudog.com/9074/html">Android基于FFmpeg进行RTMP推流</a>、<a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.jianshu.com/nb/17697147">音频编码</a></li>
+<li>[3] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/bytedeco/sample-projects">JavaCV 示例工程</a></li>
+<li>[4] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://blog.csdn.net/weixin_42105345/article/details/80169695">JavaCV实现音视频混合推送(录制)到服务器(本地)</a></li>
+<li>[5] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://sq.163yun.com/blog/article/214094674042236928">JavaCV在Android中的应用</a></li>
+<li>[6] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://blog.csdn.net/sun8532685/article/details/96105884">Android视频采集实时推送RTP&#x2F;RTSP&#x2F;RTMP</a></li>
+<li>[7] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://blog.csdn.net/fireroll/article/details/51902018">ffmpeg的转码延时测试与设置优化</a></li>
+<li>[8] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://juejin.im/post/5e8e714f6fb9a03c832b089c">Electron 低延迟视频流播放方案探索</a></li>
+<li>[9] <a target="_blank" rel="noopener external nofollow noreferrer" href="https://blog.csdn.net/weixin_42105345/article/details/80169695">JavaCV实现音视频混合推送(录制)到服务器(本地)</a></li>
+</ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script><textarea id="flowchart-0-code" style="display: none">s=>start: Camera/Camera2
+av=>condition: 音视频
+v1=>operation: 视频 H264 编码
+vcond=>condition: 硬/软 编码
+v2=>operation: Android MediaCodec
+v3=>operation: x264 软编码
+a1=>operation: 音频麦克风采集
+
+rtmp=>operation: NDK RTMP
+e=>end: 音视频合成推流
+
+s->av(right)
+av(yes)->v1(right)->vcond
+av(no,bottom)->a1
+vcond(yes)->v2
+vcond(no)->v3
+v2->rtmp
+v3->rtmp
+a1->rtmp
+rtmp->e</textarea><textarea id="flowchart-0-options" style="display: none">{"scale":1,"line-width":2,"line-length":50,"text-margin":10,"font-size":12}</textarea><script>  var code = document.getElementById("flowchart-0-code").value;  var options = JSON.parse(decodeURIComponent(document.getElementById("flowchart-0-options").value));  var diagram = flowchart.parse(code);  diagram.drawSVG("flowchart-0", options);</script>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+    <div
+    data-weibo-title="分享到微博"
+    data-qq-title="分享到QQ"
+    data-douban-title="分享到豆瓣"
+    class="social-share share-component"
+    data-disabled="qzone,google+,linkedin"
+    data-description="Share.js">
+    分享到：
+    </div>
+    <link href="https://cdn.jsdelivr.net/npm/social-share.js@1.0.16/dist/css/share.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/social-share.js@1.0.16/dist/js/social-share.min.js"></script>
+
+
+
+
+
+<div>
+    
+        <div style="text-align:center;color: #ccc;font-size:14px;margin:2em 0 0">-------------本文结束<i class="fa fa-paw"></i>感谢您的阅读-------------</div>
+    
+</div>
+
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>木禾草
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.cf1423.top/posts/4bac1117.html" title="Android USB 摄像头 RTMP 推流">https://blog.cf1423.top/posts/4bac1117.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/zh-CN" rel="noopener external nofollow noreferrer" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-ND</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Android/" rel="tag"># Android</a>
+              <a href="/tags/UVC/" rel="tag"># UVC</a>
+              <a href="/tags/RTMP/" rel="tag"># RTMP</a>
+              <a href="/tags/USB-Camera/" rel="tag"># USB Camera</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/posts/5b331afd.html" rel="prev" title="韩少年而立，奔跑赛十八">
+                  <i class="fa fa-angle-left"></i> 韩少年而立，奔跑赛十八
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/posts/391f48bb.html" rel="next" title="追风">
+                  追风 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木禾草</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+      <span>站点总字数：</span>
+    <span title="站点总字数">342k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span>站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">20:43</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener external nofollow noreferrer" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener external nofollow noreferrer" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  <script defer src="/js/cursor/text.js"></script>
+
+
+
+
+  <script src="/js/cursor/activate-power-mode.min.js"></script>
+  <script>
+    POWERMODE.colorful = true;
+    POWERMODE.shake = false;
+    document.body.addEventListener('input', POWERMODE);
+  </script>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment-precise-range-plugin@1.3.0/moment-precise-range.min.js"></script>
+  <script>
+    function timer() {
+      var ages = moment.preciseDiff(moment(),moment(20200326,"YYYYMMDD"));
+      ages = ages.replace(/years?/, "年");
+      ages = ages.replace(/months?/, "月");
+      ages = ages.replace(/days?/, "天");
+      ages = ages.replace(/hours?/, "小时");
+      ages = ages.replace(/minutes?/, "分");
+      ages = ages.replace(/seconds?/, "秒");
+      ages = ages.replace(/\d+/g, '<span style="color:#1890ff">$&</span>');
+      div.innerHTML = `footer.site_runtime ${ages}`;
+    }
+    var div = document.createElement("div");
+    var copyright = document.querySelector(".copyright");
+    document.querySelector(".footer-inner").insertBefore(div, copyright.nextSibling);
+    timer();
+    setInterval(timer, 1000);
+  </script>
+
+
+
+<script>
+var OriginTitle = document.title;
+var titleTime;
+document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+        document.title = ' o(*≧▽≦)ツ LXF 😘~';
+        clearTimeout(titleTime);
+    }
+    else {
+        document.title = '(ฅ>ω<*ฅ) YXZ 😀~' + OriginTitle;
+        titleTime = setTimeout(function () {
+            document.title = OriginTitle;
+        }, 2000);
+    }
+});
+</script>
+
+<script type="text/javascript" src="/js/figlet.js/lib/figlet.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!window.CONFIG || !CONFIG.page || !CONFIG.page.isHome) {
+            return;
+        }
+        if (!window.figlet) return;
+        figlet.defaults({ fontPath: '/js/figlet.js/fonts' });
+        figlet('CFZ', 'Isometric1', function(err, text) {
+            if (err) {
+                console.log('someone is missing you...');
+                return;
+            }
+            console.log(text);
+        });
+    });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.fold_hider').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var fold = this.parentNode.querySelector('.fold');
+      if (fold) {
+        fold.style.display = (fold.style.display === 'none' || !fold.style.display) ? 'block' : 'none';
+      }
+      var title = this.querySelector('.hider_title');
+      if (title) title.classList.toggle('open');
+      var icon = this.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-plus-square');
+        icon.classList.toggle('fa-minus-square');
+      }
+    });
+  });
+  document.querySelectorAll('div.fold').forEach(function (el) {
+    el.style.display = 'none';
+  });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/live2d-widget@^3.1.3/lib/L2Dwidget.min.js"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"scale":1,"hHeadPos":0.5,"vHeadPos":0.618,"jsonPath":"https://cdn.jsdelivr.net/npm/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":150,"height":300,"superSample":2,"hOffset":-20,"vOffset":20},"mobile":{"show":true,"scale":0.5},"log":false});</script></body>
+</html>
