@@ -1,1 +1,0 @@
-var e=`/running/assets/strength-j--OHy2O.json`,t=null,n=null,r=null;function i(){return r??=fetch(e).then(e=>{if(!e.ok)throw Error(`Failed to load strength.json: ${e.status}`);return e.json()}).then(e=>(t=Array.isArray(e)?e:[],t)).catch(e=>{throw n=e,e}),r}function a(){if(n)throw n;if(t)return t;throw i()}function o(){t=null,n=null,r=null}export{o as n,a as t};
