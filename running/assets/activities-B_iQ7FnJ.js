@@ -1,1 +1,0 @@
-var e=`/running/assets/activities-4luo3XmX.json`;export{e as t};
