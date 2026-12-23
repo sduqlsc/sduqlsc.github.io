@@ -1,0 +1,1 @@
+var e=`/running/assets/activities-HpvCYatM.json`;export{e as t};
