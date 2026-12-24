@@ -1,0 +1,1 @@
+import"./index-AxFguZXc.js";import{v as e,y as t}from"./const-BMuXKUs2.js";var n=n=>n===`dark`?e:t;export{n as t};
