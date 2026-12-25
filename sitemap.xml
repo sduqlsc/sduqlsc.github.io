@@ -3866,13 +3866,6 @@
   </url>
   
   <url>
-    <loc>https://blog.cf1423.top/tags/%E5%AE%9A%E6%8A%95/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.cf1423.top/tags/%E7%94%9F%E6%B4%BB%E5%A4%A7%E7%88%86%E7%82%B8/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -3881,6 +3874,13 @@
   
   <url>
     <loc>https://blog.cf1423.top/tags/The-Big-Bang-Theory/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.cf1423.top/tags/%E5%AE%9A%E6%8A%95/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4083,27 +4083,6 @@
   </url>
   
   <url>
-    <loc>https://blog.cf1423.top/tags/book/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.cf1423.top/tags/%E7%AB%A5%E4%B9%A6/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.cf1423.top/tags/%E7%BB%98%E6%9C%AC/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.cf1423.top/tags/Windows/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4119,6 +4098,27 @@
   
   <url>
     <loc>https://blog.cf1423.top/tags/PowerShell/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.cf1423.top/tags/book/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.cf1423.top/tags/%E7%AB%A5%E4%B9%A6/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.cf1423.top/tags/%E7%BB%98%E6%9C%AC/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4160,13 +4160,6 @@
   </url>
   
   <url>
-    <loc>https://blog.cf1423.top/tags/%E7%89%9B%E5%B8%82/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.cf1423.top/tags/yyy/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4175,6 +4168,13 @@
   
   <url>
     <loc>https://blog.cf1423.top/tags/event/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.cf1423.top/tags/%E7%89%9B%E5%B8%82/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4279,6 +4279,13 @@
   </url>
   
   <url>
+    <loc>https://blog.cf1423.top/tags/%E7%AC%94/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.cf1423.top/tags/361/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4287,13 +4294,6 @@
   
   <url>
     <loc>https://blog.cf1423.top/tags/spire/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.cf1423.top/tags/%E7%AC%94/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4365,14 +4365,14 @@
   </url>
   
   <url>
-    <loc>https://blog.cf1423.top/categories/life/</loc>
+    <loc>https://blog.cf1423.top/categories/digital-life/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.cf1423.top/categories/digital-life/</loc>
+    <loc>https://blog.cf1423.top/categories/life/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

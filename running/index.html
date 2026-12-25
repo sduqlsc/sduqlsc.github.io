@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <script>
@@ -18,11 +18,16 @@
 
         // Apply theme before first paint (mirrors src/core/theme.tsx).
         try {
-          var theme = localStorage.getItem('theme') || 'dark';
+          var theme = localStorage.getItem('theme');
           if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
+            var configTheme = 'dark';
+            if (configTheme === 'system') {
+              theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+            } else {
+              theme = configTheme === 'light' ? 'light' : 'dark';
+            }
           }
           var root = document.documentElement;
           root.classList.remove('light', 'dark');
@@ -52,10 +57,12 @@
           -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       }
     </style>
-    <link rel="icon" type="image/png" href="/running//images/favicon.png" />
+    <link rel="icon" type="image/png" href="/running/images/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Running Page</title>
-    <script type="module" crossorigin src="/running/assets/index-DuGAj9Ya.js"></script>
+    <script type="module" crossorigin src="/running/assets/index-DkNYWcy9.js"></script>
+    <link rel="modulepreload" crossorigin href="/running/assets/rolldown-runtime-D-ODljcQ.js">
+    <link rel="modulepreload" crossorigin href="/running/assets/jsx-runtime-DMt8KPZP.js">
   </head>
   <body>
     <div id="root"></div>
